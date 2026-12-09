@@ -3,7 +3,7 @@ export const site = {
   name: "NextGenTech Solution", // PLACEHOLDER
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.example.com", // PLACEHOLDER domain
   description: "Precision machining and industrial automation solutions. [Edit this description.]",
-  phone: "9112100809", email: "info@nextgentechnology.com", location: "Pune, India", // PLACEHOLDERS
+  phone: "+91 9112100809", email: "info@nextgentechnology.com", location: "Pune, India", // PLACEHOLDERS
   socials: [] as { label: string; href: string }[], // add only real URLs
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "", // digits only, e.g. 15551234567
   whatsappGreeting: "Hello, I would like to know more about your services.",
