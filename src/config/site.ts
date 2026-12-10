@@ -2,27 +2,38 @@
 export const site = {
   name: "NextGenTech Solution", // PLACEHOLDER
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.example.com", // PLACEHOLDER domain
-  description: "Precision machining and industrial automation solutions. [Edit this description.]",
-  phone: "+91 9112100809", email: "info@nextgentechnology.com", location: "Pune, India", // PLACEHOLDERS
+  description: "Precision machining and industrial automation solutions.Custom-engineered precision parts, CNC machining, and industrial automation designed to meet your manufacturing requirements",
+  directorName: "Mr. Swapnil Bhimai",
+  phone: "+91 9112100809", email: "info@nextgentechnology.com", location: "Shed no. 1 & 2, Dangat Estate, NDA Rd, Shivane, Pune-411023, Maharashtra, India ", // PLACEHOLDERS
   socials: [] as { label: string; href: string }[], // add only real URLs
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "", // digits only, e.g. 15551234567
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "9112100809", // digits only, e.g. 15551234567
   whatsappGreeting: "Hello, I would like to know more about your services.",
   // Structured data is emitted only for fields that are filled in (not bracketed placeholders).
   address: "",
   certifications: [] as { name: string; imageSrc?: string }[], // add real certifications only
 };
 export const nav = [
-  { label: "Home", href: "/" }, { label: "AboutUs", href: "/#about" }, { label: "Solutions & Sevices", href: "/#solutions" },
-  { label: "Industries", href: "/#industries" }, { label: "Quality", href: "/#quality" },{ label: "Career", href: "/#career" }, { label: "Certifications", href: "/#certifications" },{ label: "Contact", href: "/#contact" }, 
+  { label: "Home", href: "/" },
+  { label: "AboutUs", href: "/about" },
+  { label: "Solutions&Services", href: "/solutions" },
+  { label: "Industries", href: "/industries" },
+  { label: "Quality", href: "/quality" },
+  { label: "Career", href: "/career" },
+  { label: "Certifications", href: "/certifications" },
+  { label: "Contact", href: "/contact" },
 ];
 export const hero = { headline: "Precision Parts and Automation, Built to Your Specifications.", sub: "We deliver high-quality manufacturing and innovative engineering solutions that help our clients succeed." };
 export const intro = {
-  title: "Engineering partner for demanding production",
-  body: "Nextgen Tech Solution provides precision manufacturing and automation solutions tailored to customer requirements. We work closely with clients to understand their specifications and deliver carefully engineered results through a commitment to quality, reliability, and service.",
+  title: "Precision Engineering and Industrial Automation",
+body: [
+  "Founded in 2019, NextGenTech Solution provides precision manufacturing and industrial automation solutions tailored to customer requirements. We work with clients to understand their specifications and support projects with a focus on engineering, quality, and dependable service.",
+  "Our solutions include precision parts, CNC machining, industrial automation, and custom engineering. From understanding project requirements to delivering the agreed solution, we aim to help customers improve their manufacturing processes and meet their production needs.",
+  "We believe effective engineering starts with close collaboration and a clear understanding of each project. Our commitment is to provide practical, carefully engineered solutions that create lasting value for our customers.",
+],
   values: [
-    { title: "Precision", text: "[Edit: how you approach accuracy.]" },
-    { title: "Quality", text: "[Edit: how you check and document work.]" },
-    { title: "Support", text: "[Edit: how customers reach engineers.]" },
+    { title: "Precision", text: "We follow customer drawings and specifications carefully, with attention to dimensional accuracy at each stage of production" },
+    { title: "Quality", text: "We check our work against customer specifications at every stage, helping ensure each part meets the agreed quality requirements." },
+    { title: "Support", text: "Our team works closely with customers to understand their needs and provide support throughout each project." },
   ],
 };
 export const solutions = [ // SAMPLE categories
@@ -35,12 +46,62 @@ export const quality = { title: "Our quality approach", body: "[Edit: general de
 export type Field = { name: string; label: string; placeholder:string; type: "text" | "email" | "tel" | "select" | "textarea"; required?: boolean; options?: string[]; autoComplete?: string };
 // ===== CONTACT FORM FIELDS: TEMPORARY SAMPLE. Add, remove or reorder here. =====
 export const formFields: Field[] = [
-  { name: "name", label: "Full Name", type: "text",placeholder: "Enter your full name", required: true, autoComplete: "name" },
-  { name: "company", label: "Company Name", type: "text",placeholder: "Enter your company name", autoComplete: "organization" },
-  { name: "email", label: "Work Email", type: "email",placeholder: "Enter your full name", required: true, autoComplete: "email" },
-  { name: "industry", label: "Your Industry", type: "tel",placeholder: "Enter your full name", autoComplete: "tel" ,required: true,},
-  { name: "phone", label: "Phone Number", type: "tel", placeholder: "Enter your full name",autoComplete: "tel",required: true, },
-  { name: "interest", label: "Area of interest", type: "select",placeholder: "Enter your full name", options: ["CNC machining", "Industrial automation", "Precision components", "Custom engineering"] },
-  { name: "message", label: "Message", type: "textarea",placeholder: "Enter your full name", required: true },
+  {
+    name: "name",
+    label: "Full Name",
+    type: "text",
+    placeholder: "Enter your full name",
+    required: true,
+    autoComplete: "name",
+  },
+  {
+    name: "company",
+    label: "Company Name",
+    type: "text",
+    placeholder: "Enter your company name",
+    autoComplete: "organization",
+  },
+  {
+    name: "email",
+    label: "Work Email",
+    type: "email",
+    placeholder: "name@company.com",
+    required: true,
+    autoComplete: "email",
+  },
+  {
+    name: "industry",
+    label: "Your Industry",
+    type: "text",
+    placeholder: "e.g., Automotive or Aerospace",
+    required: true,
+  },
+  {
+    name: "phone",
+    label: "Phone Number",
+    type: "tel",
+    placeholder: "e.g., +91 98765 43210",
+    required: true,
+    autoComplete: "tel",
+  },
+  {
+    name: "interest",
+    label: "Area of Interest",
+    type: "select",
+    placeholder: "Choose a service",
+    options: [
+      "CNC machining",
+      "Industrial automation",
+      "Precision components",
+      "Custom engineering",
+    ],
+  },
+  {
+    name: "message",
+    label: "Project Details",
+    type: "textarea",
+    placeholder: "Briefly describe your requirements, quantity, or timeline.",
+    required: true,
+  },
 ];
 export const isPlaceholder = (v: string) => !v || v.startsWith("[");

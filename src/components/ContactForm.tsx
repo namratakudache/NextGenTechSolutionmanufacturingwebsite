@@ -1,41 +1,4 @@
-// "use client";
-// import { useState } from "react";
-// import { formFields } from "@/config/site";
-// export default function ContactForm() {
-//   const [errors, setErrors] = useState<Record<string, string>>({});
-//   const [done, setDone] = useState(false);
-//   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-//     e.preventDefault();
-//     const data = new FormData(e.currentTarget); const errs: Record<string, string> = {};
-//     for (const f of formFields) {
-//       const v = String(data.get(f.name) ?? "").trim();
-//       if (f.required && !v) errs[f.name] = `${f.label} is required.`;
-//       else if (v && f.type === "email" && !/^\S+@\S+\.\S+$/.test(v)) errs[f.name] = "Enter a valid email address.";
-//     }
-//     setErrors(errs); setDone(false);
-//     // TODO: send `data` to your backend or form service here. Nothing is sent yet.
-//     if (!Object.keys(errs).length) setDone(true);
-//   }
-//   return (
-//     <form  className="form" noValidate onSubmit={onSubmit}>
-//       {formFields.map((f) => {
-//         const err = errors[f.name]; const id = `f-${f.name}`;
-//         const p = { id, name: f.name, required: f.required, autoComplete: f.autoComplete, "aria-invalid": !!err, "aria-describedby": err ? `${id}-e` : undefined };
-//         return (
-//           <div key={f.name}>
-//             <label htmlFor={id}>{f.label}{f.required ? " (required)" : ""}</label>
-//             {f.type === "textarea" ? <textarea rows={5} {...p} /> :
-//              f.type === "select" ? <select {...p} defaultValue=""><option value="">Select…</option>{f.options?.map((o) => <option key={o}>{o}</option>)}</select> :
-//              <input type={f.type} {...p} />}
-//             {err && <p className="err" id={`${id}-e`} role="alert">{err}</p>}
-//           </div>
-//         );
-//       })}
-//       <button className="btn" type="submit">Send enquiry</button>
-//       <div role="status">{done && <p className="note">Form validated. This form is not connected to a backend yet, so nothing was sent.</p>}</div>
-//     </form>
-//   );
-// }
+
 "use client";
 
 import { useState } from "react";
@@ -116,23 +79,22 @@ export default function ContactForm() {
           <div key={f.name}>
             <label htmlFor={id}>
               {f.label}
-              {f.required ? " (required)" : ""}
+         {f.required && <span className="required-star"> *</span>}
             </label>
-
-            {f.type === "textarea" ? (
-              <textarea rows={5} {...props} />
-            ) : f.type === "select" ? (
-              <select {...props} defaultValue="">
-                <option value="">Select…</option>
-                {f.options?.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            ) : (
-              <input type={f.type} {...props} />
-            )}
+{f.type === "textarea" ? (
+  <textarea rows={5} placeholder={f.placeholder} {...props} />
+) : f.type === "select" ? (
+  <select {...props} defaultValue="">
+    <option value="">{f.placeholder || "Choose an option"}</option>
+    {f.options?.map((option) => (
+      <option key={option} value={option}>
+        {option}
+      </option>
+    ))}
+  </select>
+) : (
+  <input type={f.type} placeholder={f.placeholder} {...props} />
+)}
 
             {err && (
               <p className="err" id={`${id}-e`} role="alert">

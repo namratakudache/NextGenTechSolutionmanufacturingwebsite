@@ -10,10 +10,68 @@ export function Hero() {
 }
 export function Intro() {
   return (
-    <section id="about" className="section" aria-labelledby="h-about"><div className="wrap">
-      <h2 id="h-about">{intro.title}</h2><p style={{ maxWidth: "46rem" }}>{intro.body}</p>
-      <div className="grid">{intro.values.map((v) => <div className="card" key={v.title}><div className="body"><h3>{v.title}</h3><p>{v.text}</p></div></div>)}</div>
-    </div></section>
+    <section id="about" className="section" aria-labelledby="h-about">
+  {/* <div className="wrap">
+      <h3 className="eyebrow">About Nextgen Tech Solution </h3>
+    <h2 id="h-about">{intro.title}</h2>
+
+    <div style={{ maxWidth: "46rem" }}>
+      {intro.body.map((paragraph, index) => (
+        <p key={index}>{paragraph}</p>
+      ))}
+    </div>
+
+    <div className="grid">
+      {intro.values.map((v) => (
+        <div className="card" key={v.title}>
+          <div className="body">
+            <h3>{v.title}</h3>
+            <p>{v.text}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div> */}
+  <div className="wrap">
+  <div className="intro-layout">
+    <div>
+      <h3 className="eyebrow">About Nextgen Tech Solution</h3>
+      <h2 id="h-about">{intro.title}</h2>
+
+      <div className="intro-copy">
+        {intro.body.map((paragraph, index) => (
+          <p key={index}>{paragraph}</p>
+        ))}
+      </div>
+    </div>
+
+    
+      <div className="intro-media">
+  <video controls playsInline preload="metadata">
+    <source src="/videos/about-machining.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+</div>
+{/* <div className="intro-media">
+      <img
+        src="/images/about-machining.jpg"
+        alt="Precision machining at Nextgen Tech Solution"
+      />
+    </div> */}
+  </div>
+
+  <div className="grid">
+    {intro.values.map((v) => (
+      <div className="card" key={v.title}>
+        <div className="body">
+          <h3>{v.title}</h3>
+          <p>{v.text}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+</section>
   );
 }
 export function Solutions() {

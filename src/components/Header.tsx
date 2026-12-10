@@ -23,10 +23,10 @@ export default function Header() {
       {site.email}
     </span>
 
-    <span className="util-item">
+    {/* <span className="util-item">
       <FontAwesomeIcon icon={faLocationDot} className="contact-icon" aria-hidden="true" />
       {site.location}
-    </span>
+    </span> */}
 
     {site.socials.map((s) => (
       <a key={s.href} href={s.href}>
@@ -40,7 +40,7 @@ export default function Header() {
         <button className="burger" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}</button>
         <nav id="nav" aria-label="Main" className={`nav${open ? " open" : ""}`}>
           {nav.map((n) => <a key={n.href} href={n.href} onClick={() => setOpen(false)}>{n.label}</a>)}
-          <a className="btn" href="/#contact" onClick={() => setOpen(false)}>Request a Quote</a>
+          <a className="btn nav-quote" href="/contact" onClick={() => setOpen(false)}>Request a Quote</a>
         </nav>
       </div></header>
     </>
