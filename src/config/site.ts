@@ -1,10 +1,10 @@
 // ============ EDITABLE CONTENT: replace every PLACEHOLDER value ============
 export const site = {
-  name: "NextGenTech Solution", // PLACEHOLDER
+  name: "Nextgen Tech Solution", // PLACEHOLDER
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.example.com", // PLACEHOLDER domain
   description: "Precision machining and industrial automation solutions.Custom-engineered precision parts, CNC machining, and industrial automation designed to meet your manufacturing requirements",
   directorName: "Mr. Swapnil Bhimai",
-  phone: "+91 9112100809", email: "info@nextgentechnology.com", location: "Shed no. 1 & 2, Dangat Estate, NDA Rd, Shivane, Pune-411023, Maharashtra, India ", // PLACEHOLDERS
+  phone: "+91 9112100809", email: "info@nextgentechsol.in", location: "Shed no. 1 & 2, Dangat Estate, NDA Rd, Shivane, Pune-411023, Maharashtra, India ", // PLACEHOLDERS
   socials: [] as { label: string; href: string }[], // add only real URLs
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "9112100809", // digits only, e.g. 15551234567
   whatsappGreeting: "Hello, I would like to know more about your services.",
@@ -14,10 +14,9 @@ export const site = {
 };
 export const nav = [
   { label: "Home", href: "/" },
-  { label: "AboutUs", href: "/about" },
-  { label: "Solutions&Services", href: "/solutions" },
+  { label: "About Us", href: "/about" },
+  { label: "Our Expertise", href: "/solutions" },
   { label: "Industries", href: "/industries" },
-  { label: "Quality", href: "/quality" },
   { label: "Career", href: "/career" },
   { label: "Certifications", href: "/certifications" },
   { label: "Contact", href: "/contact" },
@@ -26,7 +25,7 @@ export const hero = { headline: "Precision Parts and Automation, Built to Your S
 export const intro = {
   title: "Precision Engineering and Industrial Automation",
 body: [
-  "Founded in 2019, NextGenTech Solution provides precision manufacturing and industrial automation solutions tailored to customer requirements. We work with clients to understand their specifications and support projects with a focus on engineering, quality, and dependable service.",
+  "Founded in 2021, NextGenTech Solution provides precision manufacturing and industrial automation solutions tailored to customer requirements. We work with clients to understand their specifications and support projects with a focus on engineering, quality, and dependable service.",
   "Our solutions include precision parts, CNC machining, industrial automation, and custom engineering. From understanding project requirements to delivering the agreed solution, we aim to help customers improve their manufacturing processes and meet their production needs.",
   "We believe effective engineering starts with close collaboration and a clear understanding of each project. Our commitment is to provide practical, carefully engineered solutions that create lasting value for our customers.",
 ],
@@ -35,6 +34,10 @@ body: [
     { title: "Quality", text: "We check our work against customer specifications at every stage, helping ensure each part meets the agreed quality requirements." },
     { title: "Support", text: "Our team works closely with customers to understand their needs and provide support throughout each project." },
   ],
+};
+export const visionMission = {
+  vision: "To contribute to the future of manufacturing through precision engineering and practical automation solutions. To build lasting partnerships by helping customers meet their evolving production needs.",
+  mission: "To deliver precision parts and automation solutions shaped around our customers’ requirements, with a focus on quality, reliability, and collaboration.",
 };
 export const solutions = [ // SAMPLE categories
   { title: "CNC machining", text: "[Edit description.]" }, { title: "Industrial automation", text: "[Edit description.]" },

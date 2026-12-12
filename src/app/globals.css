@@ -114,11 +114,12 @@ a {
 }
 
 .logo {
-  font-family: var(--font-head);
+  font-family: Cambria, Georgia, serif;
+  font-style: italic;
   font-weight: 700;
   font-size: 1.5rem;
   text-decoration: none;
-  color: var(--navy);
+  color: navy;
 }
 
 .nav {
@@ -151,6 +152,30 @@ a {
 .btn:hover {
   background: var(--accent-d);
   color: #fff;
+}
+
+.btn-quote {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.1rem;
+  padding: 0.8rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  box-shadow: 0 5px 14px rgba(10, 18, 27, 0.2);
+  font-weight: 700;
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.btn-quote:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(10, 18, 27, 0.26);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-quote {
+    transition: none;
+  }
 }
 
 .btn.ghost {
@@ -196,19 +221,23 @@ a {
 
 .hero {
   background:
-    linear-gradient(90deg, rgba(20, 32, 46, 0.95) 35%, rgba(20, 32, 46, 0.7)),
-    repeating-linear-gradient(
-      135deg,
-      var(--navy2) 0 14px,
-      var(--navy) 14px 28px
-    );
+    radial-gradient(ellipse at 88% 18%, rgba(217, 86, 11, 0.16), transparent 34%),
+    linear-gradient(112deg, var(--navy) 0%, var(--navy2) 72%, #263b50 100%);
   color: #fff;
-  padding: 6rem 0;
+  padding: clamp(5rem, 10vw, 8rem) 0;
+}
+
+.hero h1 {
+  max-width: 17ch;
+  margin-bottom: 1.1rem;
+  font-size: clamp(2.6rem, 6.2vw, 4.5rem);
+  letter-spacing: -0.015em;
 }
 
 .hero p {
   max-width: 40rem;
-  font-size: 1.15rem;
+  margin: 0;
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
   color: #d5dde5;
 }
 
@@ -216,7 +245,130 @@ a {
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
-  margin-top: 1.5rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.hero .btn {
+  border-radius: 6px;
+}
+
+.home-intro {
+  background: #fff;
+}
+
+.home-intro-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.home-intro-copy {
+  max-width: 38rem;
+}
+
+.home-intro-copy .eyebrow {
+  margin: 0 0 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.home-intro-copy h2 {
+  color: var(--navy);
+  margin-bottom: 1rem;
+}
+
+.home-intro-copy > p:last-child {
+  max-width: 42rem;
+  margin: 0;
+  color: var(--mute);
+  font-size: 1.05rem;
+}
+
+.home-intro-placeholder {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  min-height: 320px;
+  padding: 2rem;
+  overflow: hidden;
+  border: 1px solid #d8e0e7;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #f4f6f8, #e8edf1);
+  color: var(--navy);
+  text-align: center;
+}
+
+.home-intro-placeholder::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 5px;
+  background: var(--accent);
+  content: "";
+}
+
+.home-intro-placeholder span {
+  font-family: var(--font-head), sans-serif;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+}
+
+.home-intro-placeholder small {
+  color: var(--mute);
+  font-size: 0.9rem;
+}
+
+.vision-mission {
+  background: var(--paper);
+}
+
+.vision-mission-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.vision-mission-item {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.vision-mission-item h2 {
+  margin-bottom: 0.8rem;
+  color: var(--navy);
+}
+
+.vision-mission-item p {
+  margin: 0;
+  color: var(--mute);
+  font-size: 1.05rem;
+}
+
+@media (max-width: 800px) {
+  .vision-mission-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 800px) {
+  .home-intro-layout {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .home-intro-placeholder {
+    min-height: 240px;
+  }
 }
 
 .grid {
@@ -286,11 +438,11 @@ a {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem 1rem;
   max-width: 760px;
-  padding: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(20, 32, 46, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(20, 32, 46, 0.09);
 }
 
 .form > div {
@@ -318,7 +470,7 @@ a {
   min-height: 46px;
   padding: 0.7rem 0.8rem;
   border: 1px solid #aeb8c2;
-  border-radius: 4px;
+  border-radius: 6px;
   background: #fff;
   color: var(--ink);
   font: inherit;
@@ -341,6 +493,13 @@ a {
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(217, 86, 11, 0.16);
+}
+
+.form input:focus-visible,
+.form select:focus-visible,
+.form textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .form [aria-invalid="true"] {
@@ -411,7 +570,7 @@ a {
   z-index: 50;
 }
 
-.wa-btn {
+/* .wa-btn {
   background: #1f8a4c;
   color: #fff;
   border: 0;
@@ -420,25 +579,31 @@ a {
   font: 600 1rem var(--font-body);
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-}
+} */
 
 .wa-panel {
   position: absolute;
   right: 0;
-  bottom: 3.6rem;
-  width: min(320px, 88vw);
+  bottom: 4.5rem;
+  width: min(360px, calc(100vw - 2rem));
   background: #fff;
   border: 1px solid var(--line);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 18px 44px rgba(20, 32, 46, 0.22);
 }
 
 .wa-panel header {
-  background: var(--navy);
+  background: #137a45;
   color: #fff;
-  padding: 0.7rem 1rem;
+  padding: 1rem 1.1rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+.wa-panel header strong {
+  font-size: 1.05rem;
 }
 
 .wa-panel header button {
@@ -446,26 +611,56 @@ a {
   border: 0;
   color: #fff;
   font-size: 1.3rem;
+  line-height: 1;
   cursor: pointer;
 }
 
 .wa-panel .in {
   padding: 1rem;
   display: grid;
-  gap: 0.5rem;
+  gap: 0.65rem;
+}
+
+.wa-panel .in > p:first-child {
+  color: var(--mute);
+  line-height: 1.45;
+  margin-bottom: 0.2rem !important;
 }
 
 .wa-panel .in a,
 .wa-panel .in button {
   display: block;
   text-align: left;
-  border: 1px solid var(--navy);
+  border: 1px solid #dce5e9;
   background: #fff;
-  padding: 0.5rem 0.8rem;
-  border-radius: 3px;
-  font: inherit;
+  padding: 0.8rem 0.9rem;
+  border-radius: 8px;
+  color: var(--navy);
+  font: 600 0.98rem var(--font-body);
   text-decoration: none;
   cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.wa-panel .in a:hover,
+.wa-panel .in button:hover {
+  border-color: #137a45;
+  background: #f3faf6;
+  transform: translateY(-1px);
+}
+
+.wa-panel .in a:focus-visible,
+.wa-panel .in button:focus-visible,
+.wa-panel header button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-panel .in a,
+  .wa-panel .in button {
+    transition: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -516,6 +711,7 @@ a {
   display: inline-block;
   padding-bottom: 4px;
   letter-spacing: 0.09em;
+    font-size: 1.1rem;
 }
 
 .intro-layout {
@@ -581,4 +777,45 @@ a {
 .nav-quote {
   white-space: nowrap;
   flex-shrink: 0;
+}
+.wa-btn {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  background: #fff;
+  color: #18a957;
+  border: 2px solid #d8e2ea;
+  border-radius: 50%;
+  font-size: 2.2rem;
+  cursor: pointer;
+  box-shadow: 0 5px 16px rgba(20, 32, 46, 0.2);
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.wa-btn:hover {
+  transform: translateY(-2px);
+  border-color: #18a957;
+  box-shadow: 0 8px 20px rgba(20, 32, 46, 0.24);
+}
+@keyframes whatsapp-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  10%, 20% {
+    transform: scale(1.08);
+  }
+  30%, 50%, 70% {
+    transform: scale(1);
+  }
+  40%, 60% {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-btn {
+    transition: none;
+  }
 }

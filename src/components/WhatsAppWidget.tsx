@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
 import { site, isPlaceholder } from "@/config/site";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 const wa = (text: string) => `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(text)}`;
 // EDITABLE quick replies: either a site section (href) or a WhatsApp message (message)
 const replies = [
@@ -24,7 +26,15 @@ export default function WhatsAppWidget() {
           </div>
         </div>
       )}
-      <button className="wa-btn" aria-expanded={open} onClick={() => setOpen(!open)}>WhatsApp</button>
+     <button
+  className="wa-btn"
+  aria-label="Open WhatsApp chat"
+  aria-expanded={open}
+  title="WhatsApp"
+  onClick={() => setOpen(!open)}
+>
+  <FontAwesomeIcon icon={faWhatsapp} aria-hidden="true" />
+</button>
     </div>
   );
 }

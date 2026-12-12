@@ -38,7 +38,7 @@ export default function Footer() {
 <div className="contact-row">
   <FontAwesomeIcon icon={faUserTie} className="contact-icon" aria-hidden="true" />
   <div>
-    <strong>Proprietor</strong>
+    <strong>Contact Person</strong>
     <br />
     {site.directorName}
   </div>
@@ -53,7 +53,7 @@ export default function Footer() {
   <div className="contact-row">
     <FontAwesomeIcon icon={faPhone} className="contact-icon" aria-hidden="true" />
     <div>
-      <strong>HR Phone Number:</strong><br/> {site.phone}
+      <strong>Contact Number:</strong><br/> {site.phone}
     </div>
   </div>
 
