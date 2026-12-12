@@ -2,7 +2,7 @@
 export const site = {
   name: "Nextgen Tech Solution", // PLACEHOLDER
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.example.com", // PLACEHOLDER domain
-  description: "Precision machining and industrial automation solutions.Custom-engineered precision parts, CNC machining, and industrial automation designed to meet your manufacturing requirements",
+  description: "Precision machining and industrial automation solutions. Custom-engineered precision parts, CNC machining, and industrial automation designed to meet your manufacturing requirements",
   directorName: "Mr. Swapnil Bhimai",
   phone: "+91 9112100809", email: "info@nextgentechsol.in", location: "Shed no. 1 & 2, Dangat Estate, NDA Rd, Shivane, Pune-411023, Maharashtra, India ", // PLACEHOLDERS
   socials: [] as { label: string; href: string }[], // add only real URLs
@@ -39,6 +39,70 @@ export const visionMission = {
   vision: "To contribute to the future of manufacturing through precision engineering and practical automation solutions. To build lasting partnerships by helping customers meet their evolving production needs.",
   mission: "To deliver precision parts and automation solutions shaped around our customers’ requirements, with a focus on quality, reliability, and collaboration.",
 };
+export const whatWeDo = {
+  eyebrow: "WHAT WE DO",
+  title: "Precision Solutions for Modern Manufacturing",
+  services: [
+    { title: "Design Services", href: "/contact" },
+    { title: "Industrial Automation", href: "/solutions" },
+    { title: "Machining", href: "/solutions" },
+    { title: "Fabrication", href: "/contact" },
+    { title: "Technical Consultancy", href: "/contact" },
+  ],
+};
+export const approvedCustomerLogos: { name: string; src: string }[] = [];
+export const confirmedServiceLocations: string[] = [];
+// Draft process content for client verification; keep titles, descriptions, and icon keys editable.
+export const ourProcess = {
+  eyebrow: "OUR PROCESS",
+  title: "Our Main Processes",
+  steps: [
+    {
+      title: "Request for Quotation",
+      description: "Feasibility study, concept layout design, and detailed budgetary proposal based on client specifications.",
+      icon: "quotation",
+    },
+    {
+      title: "Order Acceptance",
+      description: "Technical and commercial alignment, specification sign-off, and formal project kickoff.",
+      icon: "orderAcceptance",
+    },
+    {
+      title: "Machine Design",
+      description: "3D modeling of mechanical structures, electrical schematic design, and digital validation/simulation.",
+      icon: "machineDesign",
+    },
+    {
+      title: "Design Approval",
+      description: "Collaborative reviews with client engineering teams, incorporating feedback for final design freeze.",
+      icon: "designApproval",
+    },
+    {title:"Procurement Process",
+      description:"Sourcing high-grade raw materials, custom-machined components, and industry-standard electronics.",
+      icon:"procurement"
+    },
+    {title:"Assembly & Integration",
+      description:"Mechanical assembly, pneumatic/hydraulic piping, control panel wiring, and sensor integration on shop floor.",
+      icon:"assemblyIntegration"
+    },
+    {title:"Validation",
+      description:"PLC and HMI programming, signal validation, dry run sequence checks, and logic calibration.",
+      icon:"validation"
+    },
+    {title:"Inspection & Testing",
+      description:"Rigorous Internal Factory Acceptance Test (FAT) with actual parts to guarantee performance.",
+      icon:"inspectionTesting"
+    },
+    {title:"Dispatch & Shipping",
+      description:"Seaworthy/industrial vacuum packing, rust prevention, secure container loading, and shipment logistics.",
+      icon:"dispatchShipping"
+    },
+    {title:"Commissioning at Site",
+      description:"Site installation, Site Acceptance Test (SAT), customer team training, and production support.",
+      icon:"commissioning"
+    },
+  ],
+} as const;
 export const solutions = [ // SAMPLE categories
   { title: "CNC machining", text: "[Edit description.]" }, { title: "Industrial automation", text: "[Edit description.]" },
   { title: "Precision components", text: "[Edit description.]" }, { title: "Custom engineering", text: "[Edit description.]" },

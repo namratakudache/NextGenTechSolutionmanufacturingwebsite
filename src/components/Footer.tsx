@@ -1,89 +1,105 @@
-import { site, nav } from "@/config/site";
+import { site, nav, whatWeDo } from "@/config/site";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faAddressBook,
   faEnvelope,
   faPhone,
   faLocationDot,
   faUserTie,
+  faChevronRight,
 } from "@fortawesome/free-solid-svg-icons";
-
-
 
 export default function Footer() {
   return (
     <footer className="ftr">
       <div className="wrap">
-        <div className="grid">
-          <div>
-            <strong>{site.name}</strong>
-            <p>{site.description}</p>
-          </div>
+        {/* <div className="footer-brand">
+          <strong>{site.name}</strong>
+          <p>{site.description}</p>
+        </div> */}
 
-          <nav aria-label="Footer">
-            <ul>
-              {nav.map((n) => (
-                <li key={n.href}>
-                  <a href={n.href}>{n.label}</a>
+        <div className="footer-grid">
+          <nav className="footer-column" aria-label="Footer quick links">
+            <h3 className="footer-title">Quick Links</h3>
+            <ul className="footer-links">
+              {nav.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href}>
+                    <FontAwesomeIcon icon={faChevronRight} className="footer-link-arrow" aria-hidden="true" />
+                    {item.label}
+                  </a>
                 </li>
               ))}
             </ul>
           </nav>
 
-<address className="footer-contact">
-  <div className="contact-row">
-    <FontAwesomeIcon icon={faAddressBook} className="contact-icon" aria-hidden="true" />
-    <strong>Contact Us</strong>
-  </div>
-<div className="contact-row">
-  <FontAwesomeIcon icon={faUserTie} className="contact-icon" aria-hidden="true" />
-  <div>
-    <strong>Contact Person</strong>
-    <br />
-    {site.directorName}
-  </div>
-</div>
-  <div className="contact-row">
-    <FontAwesomeIcon icon={faEnvelope} className="contact-icon" aria-hidden="true" />
-    <div>
-      <strong>Email Address</strong><br/> {site.email}
-    </div>
-  </div>
+          <div className="footer-column">
+            <h3 className="footer-title">Services</h3>
+            <ul className="footer-links">
+              {whatWeDo.services.map((service) => (
+                <li key={service.title}>
+                  <a href={service.href}>
+                    <FontAwesomeIcon icon={faChevronRight} className="footer-link-arrow" aria-hidden="true" />
+                    {service.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-  <div className="contact-row">
-    <FontAwesomeIcon icon={faPhone} className="contact-icon" aria-hidden="true" />
-    <div>
-      <strong>Contact Number:</strong><br/> {site.phone}
-    </div>
-  </div>
+          <address className="footer-column footer-contact">
+            <h3 className="footer-title">Contact Details</h3>
+            <div className="footer-contact-row">
+              <FontAwesomeIcon icon={faUserTie} className="footer-contact-icon" aria-hidden="true" />
+              <div>
+                <span className="footer-detail-label">Contact Person</span>
+                <span>{site.directorName}</span>
+              </div>
+            </div>
+            <div className="footer-contact-row">
+              <FontAwesomeIcon icon={faPhone} className="footer-contact-icon" aria-hidden="true" />
+              <div>
+                <span className="footer-detail-label">Phone</span>
+                <span>{site.phone}</span>
+              </div>
+            </div>
+            <div className="footer-contact-row">
+              <FontAwesomeIcon icon={faEnvelope} className="footer-contact-icon" aria-hidden="true" />
+              <div>
+                <span className="footer-detail-label">Email</span>
+                <span>{site.email}</span>
+              </div>
+            </div>
+            <div className="footer-contact-row">
+              <FontAwesomeIcon icon={faLocationDot} className="footer-contact-icon" aria-hidden="true" />
+              <div>
+                <span className="footer-detail-label">Address</span>
+                <span>{site.location}</span>
+              </div>
+            </div>
+          </address>
 
-  <div className="contact-row">
-    <FontAwesomeIcon icon={faLocationDot} className="contact-icon" aria-hidden="true" />
-    <div>
-      <strong>Location:</strong><br/> {site.location}
-    </div>
-  </div>
-</address>
-<div className="footer-location">
-  <h3>Location Map</h3>
-  <div className="map-accent" aria-hidden="true" />
-
-  <div className="footer-map">
-<iframe
-  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30274.990642099896!2d73.77560085476603!3d18.46671855265749!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc295aab9fa9d2b%3A0xd789c8d498571728!2sNextgen%20Tech%20Solution!5e0!3m2!1sen!2sin!4v1796899949710!5m2!1sen!2sin"
-  style={{ border: 0 }}
-  allowFullScreen
-  loading="lazy"
-  referrerPolicy="strict-origin-when-cross-origin"
-  title="Location map"
-/>
-</div>
-</div>
+          <div className="footer-column footer-location">
+            <h3 className="footer-title">Location Map</h3>
+            <div className="footer-map">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30274.990642099896!2d73.77560085476603!3d18.46671855265749!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc295aab9fa9d2b%3A0xd789c8d498571728!2sNextgen%20Tech%20Solution!5e0!3m2!1sen!2sin!4v1796899949710!5m2!1sen!2sin"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                title="Location map"
+              />
+            </div>
+          </div>
         </div>
+      </div>
 
+      <div className="footer-copyright">
+        <div className="wrap">
         <p className="copy">
-          &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
-        </p>
+  &copy; {new Date().getFullYear()}{" "}
+  <span className="copyright-brand">{site.name}</span>. All rights reserved.
+</p>
+        </div>
       </div>
     </footer>
   );

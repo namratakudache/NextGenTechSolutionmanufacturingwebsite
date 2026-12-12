@@ -1,4 +1,4 @@
-import { hero, intro, visionMission, solutions, capabilities, industries, quality, site } from "@/config/site";
+import { hero, intro, solutions, capabilities, industries, quality, site } from "@/config/site";
 const Ph = ({ label }: { label: string }) => <div className="ph" role="img" aria-label={`Placeholder: ${label}`}>Image placeholder: {label}</div>;
 export function Hero() {
   return (
@@ -13,7 +13,7 @@ export function HomeIntroduction() {
     <section className="home-intro section" aria-labelledby="h-home-intro">
       <div className="wrap home-intro-layout">
         <div className="home-intro-copy">
-          <p className="eyebrow"><h3>Welcome to NextGenTech Solution</h3></p>
+          <p className="eyebrow">Welcome to NextGenTech Solution</p>
           <h2 id="h-home-intro">{intro.title}</h2>
           <p>
             Nextgen Tech Solution provides precision manufacturing and industrial
@@ -30,22 +30,6 @@ export function HomeIntroduction() {
           <span>Company image or video</span>
           <small>Replace with approved local media</small>
         </div>
-      </div>
-    </section>
-  );
-}
-export function VisionMission() {
-  return (
-    <section className="vision-mission section" aria-label="Vision and mission">
-      <div className="wrap vision-mission-grid">
-        <article className="vision-mission-item" aria-labelledby="h-vision">
-          <h2 id="h-vision">Vision</h2>
-          <p>{visionMission.vision}</p>
-        </article>
-        <article className="vision-mission-item" aria-labelledby="h-mission">
-          <h2 id="h-mission">Mission</h2>
-          <p>{visionMission.mission}</p>
-        </article>
       </div>
     </section>
   );
