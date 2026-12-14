@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { approvedCustomerLogos, confirmedServiceLocations } from "@/config/site";
-
-const placeholderCount = 5;
+import { approvedCustomerLogos } from "@/config/site";
 
 export default function CustomerLocations() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -14,10 +12,11 @@ const touchResumeTimer = useRef<number | null>(null);
   const [isHovered, setIsHovered] = useState(false);
   const [hasFocus, setHasFocus] = useState(false);
   const [isTouchPaused, setIsTouchPaused] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [copyCount, setCopyCount] = useState(2);
 
-  const logoCount = approvedCustomerLogos.length || placeholderCount;
+  const logoCount = approvedCustomerLogos.length;
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -81,7 +80,8 @@ const touchResumeTimer = useRef<number | null>(null);
       !isVisible ||
       isHovered ||
       hasFocus ||
-      isTouchPaused
+      isTouchPaused ||
+      isPaused
     ) {
       return;
     }
@@ -107,7 +107,7 @@ const touchResumeTimer = useRef<number | null>(null);
 
     frame = window.requestAnimationFrame(move);
     return () => window.cancelAnimationFrame(frame);
-  }, [prefersReducedMotion, isVisible, isHovered, hasFocus, isTouchPaused, copyCount]);
+  }, [prefersReducedMotion, isVisible, isHovered, hasFocus, isTouchPaused, isPaused, copyCount]);
 
   useEffect(() => () => {
     if (touchResumeTimer.current) window.clearTimeout(touchResumeTimer.current);
@@ -128,6 +128,8 @@ function handleTouchEnd() {
   );
 }
 
+  if (approvedCustomerLogos.length === 0) return null;
+
   return (
     <>
       <section ref={sectionRef} className="valued-customers section" aria-labelledby="valued-customers-title">
@@ -135,6 +137,16 @@ function handleTouchEnd() {
           <h2 id="valued-customers-title">
             Our Valuable <span>Customers</span>
           </h2>
+          {!prefersReducedMotion && (
+            <button
+              className="customer-carousel-toggle"
+              type="button"
+              aria-pressed={isPaused}
+              onClick={() => setIsPaused((paused) => !paused)}
+            >
+              {isPaused ? "Resume logo carousel" : "Pause logo carousel"}
+            </button>
+          )}
           <div
             className="customer-logo-carousel"
             ref={carouselRef}
@@ -163,25 +175,11 @@ function handleTouchEnd() {
                   aria-hidden={copyIndex > 0 ? true : undefined}
                   key={`customer-logo-group-${copyIndex}`}
                 >
-                  {approvedCustomerLogos.length > 0
-                    ? approvedCustomerLogos.map((logo) => (
-                        <div className="customer-logo-slide" key={`${logo.name}-${logo.src}`}>
-                          <img src={logo.src} alt={copyIndex === 0 ? `${logo.name} logo` : ""} />
-                        </div>
-                      ))
-                    : Array.from({ length: placeholderCount }, (_, index) => (
-                        <div
-                          className="customer-logo-slide customer-logo-placeholder"
-                          role={copyIndex === 0 ? "img" : undefined}
-                          aria-label={copyIndex === 0
-                            ? `Customer logo placeholder ${index + 1}; replace with an approved company logo`
-                            : undefined}
-                          key={`logo-placeholder-${index}`}
-                        >
-                          <span>Approved logo placeholder</span>
-                          
-                        </div>
-                      ))}
+                  {approvedCustomerLogos.map((logo) => (
+                    <div className="customer-logo-slide" key={`${logo.name}-${logo.src}`}>
+                      <img src={logo.src} alt={copyIndex === 0 ? `${logo.name} logo` : ""} />
+                    </div>
+                  ))}
                 </div>
               ))}
             </div>
@@ -189,22 +187,6 @@ function handleTouchEnd() {
         </div>
       </section>
 
-      {/* <section className="locations-serve section" aria-labelledby="locations-serve-title">
-        <div className="wrap">
-          <h2 id="locations-serve-title">Locations We Serve</h2>
-          {confirmedServiceLocations.length > 0 ? (
-            <ul className="service-location-list">
-              {confirmedServiceLocations.map((location) => (
-                <li key={location}>{location}</li>
-              ))}
-            </ul>
-          ) : (
-            <p className="service-location-placeholder">
-              Service locations placeholder. Add confirmed service areas in src/config/site.ts.
-            </p>
-          )}
-        </div>
-      </section> */}
     </>
   );
 }

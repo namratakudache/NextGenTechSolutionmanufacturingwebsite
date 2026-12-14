@@ -5,7 +5,11 @@ export const site = {
   description: "Precision machining and industrial automation solutions. Custom-engineered precision parts, CNC machining, and industrial automation designed to meet your manufacturing requirements",
   directorName: "Mr. Swapnil Bhimai",
   phone: "+91 9112100809", email: "info@nextgentechsol.in", location: "Shed no. 1 & 2, Dangat Estate, NDA Rd, Shivane, Pune-411023, Maharashtra, India ", // PLACEHOLDERS
-  socials: [] as { label: string; href: string }[], // add only real URLs
+  socials: [   { label: "WhatsApp", href: "https://wa.me/919112100809" },
+    { label: "Facebook", href: "https://www.facebook.com/your-company-page" },
+  { label: "Instagram", href: "https://www.instagram.com/namratakudache2709/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/your-company" },
+  { label: "YouTube", href: "https://www.youtube.com/@your-company" },] as { label: string; href: string }[], // Add verified social links only.
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "9112100809", // digits only, e.g. 15551234567
   whatsappGreeting: "Hello, I would like to know more about your services.",
   // Structured data is emitted only for fields that are filled in (not bracketed placeholders).
@@ -18,10 +22,76 @@ export const nav = [
   { label: "Our Expertise", href: "/solutions" },
   { label: "Industries", href: "/industries" },
   { label: "Career", href: "/career" },
-  { label: "Certifications", href: "/certifications" },
   { label: "Contact", href: "/contact" },
 ];
-export const hero = { headline: "Precision Parts and Automation, Built to Your Specifications.", sub: "We deliver high-quality manufacturing and innovative engineering solutions that help our clients succeed." };
+export type ExpertiseMenuItem = {
+  label: string;
+  href?: string;
+  children?: ExpertiseMenuItem[];
+};
+
+export const expertiseMenu: ExpertiseMenuItem[] = [
+  {
+    label: "Machining Services",
+    children: [
+      { label: "M Grade 1", href: "/solutions" },
+    ],
+  },
+  {
+    label: "Fabrication",
+    children: [
+      { label: "SS Fabrication", href: "/solutions" },
+      { label: "Mild Steel", href: "/solutions" },
+      { label: "Aluminium", href: "/solutions" },
+    ],
+  },
+  {
+    label: "Automated Machines",
+    children: [
+      {
+        label: "Press Machines",
+        children: [
+          { label: "Pneumatic", href: "/solutions" },
+          { label: "Hydraulic", href: "/solutions" },
+          { label: "Bearing", href: "/solutions" },
+        ],
+      },
+      { label: "Heating Chambers & Cooling Chambers", href: "/solutions" },
+      {
+        label: "Marking System / Laser Marking System",
+        children: [
+          { label: "Leak Testing System", href: "/solutions" },
+          { label: "Machine Vision System", href: "/solutions" },
+          { label: "Conveyors", href: "/solutions" },
+          { label: "Robotics", href: "/solutions" },
+        ],
+      },
+    ],
+  },
+  {
+    label: "Engineered Solutions for Factory Automation",
+    children: [
+      {
+        label: "Mechanical Design Services",
+        children: [
+          { label: "Machinery & Automated System Design", href: "/solutions" },
+        ],
+      },
+      { label: "Special Purpose Machines (SPM)", href: "/solutions" },
+      { label: "Machining and Fabrication", href: "/solutions" },
+      { label: "Fixtures", href: "/solutions" },
+    ],
+  },
+];
+export const industriesMenu = [
+  { label: "Automation Industries", href: "/contact" },
+  { label: "Automation", href: "/contact" },
+  { label: "General Industrial", href: "/contact" },
+  { label: "Oil & Gas Industry", href: "/contact" },
+  { label: "Food Industry", href: "/contact" },
+  { label: "Consumer Appliance Manufacturing", href: "/contact" },
+];
+export const hero = { headline: "Automation solutions, engineered around your process.", sub: "We design and deliver industrial automation and precision manufacturing solutions shaped around your requirements." };
 export const intro = {
   title: "Precision Engineering and Industrial Automation",
 body: [
@@ -43,15 +113,51 @@ export const whatWeDo = {
   eyebrow: "WHAT WE DO",
   title: "Precision Solutions for Modern Manufacturing",
   services: [
-    { title: "Design Services", href: "/contact" },
+    { title: "Design & Custom Engineering", href: "/solutions" },
     { title: "Industrial Automation", href: "/solutions" },
-    { title: "Machining", href: "/solutions" },
-    { title: "Fabrication", href: "/contact" },
+    { title: "Precision Components Machining", href: "/solutions" },
+    { title: "Fabrication", href: "/solutions" },
+    { title: "Fixtures", href: "/solutions" },
     { title: "Technical Consultancy", href: "/contact" },
   ],
 };
+export const whyChooseUs = {
+  eyebrow: "WHY CHOOSE US",
+  title: "Why Choose NextGenTech Solution",
+  points: [
+    {
+      title: "Built to your specifications",
+      description: "We review your drawings and requirements to understand the scope before recommending a solution.",
+      icon: "ruler",
+    },
+    {
+      title: "Machining and automation expertise",
+      description: "Access precision machining, custom engineering, and industrial automation solutions through one team.",
+      icon: "gear",
+    },
+    {
+      title: "Collaborative approach",
+      description: "We work with your team through project discussions, design reviews, and delivery planning.",
+      icon: "people",
+    },
+    {
+      title: "Quality focused",
+      description: "We check work against agreed project requirements and quality expectations.",
+      icon: "check",
+    },
+    {
+      title: "Project support",
+      description: "Get support and communication throughout the stages agreed for your project.",
+      icon: "support",
+    },
+    {
+      title: "Practical manufacturing focus",
+      description: "We aim to provide solutions that address real production needs and fit your operating environment.",
+      icon: "factory",
+    },
+  ],
+};
 export const approvedCustomerLogos: { name: string; src: string }[] = [];
-export const confirmedServiceLocations: string[] = [];
 // Draft process content for client verification; keep titles, descriptions, and icon keys editable.
 export const ourProcess = {
   eyebrow: "OUR PROCESS",
@@ -103,13 +209,10 @@ export const ourProcess = {
     },
   ],
 } as const;
-export const solutions = [ // SAMPLE categories
-  { title: "CNC machining", text: "[Edit description.]" }, { title: "Industrial automation", text: "[Edit description.]" },
-  { title: "Precision components", text: "[Edit description.]" }, { title: "Custom engineering", text: "[Edit description.]" },
-].map((s) => ({ ...s, href: "/#contact" }));
-export const capabilities = { title: "Capabilities", body: "[Edit: describe your manufacturing and automation capabilities. Do not list machines, tolerances or capacity unless confirmed.]" };
-export const industries = ["[Industry 1]", "[Industry 2]", "[Industry 3]", "[Industry 4]"]; // SAMPLE
-export const quality = { title: "Our quality approach", body: "[Edit: general description of inspection, documentation and continuous improvement.]" };
+export const solutions = [
+  { title: "Design Services" }, { title: "Industrial automation" },
+  { title: "Precision components Machining" }, { title: "Fabrication" },{ title: "Fixtures" },{ title: "Custom engineering" },
+].map((s) => ({ ...s, href: "/contact" }));
 export type Field = { name: string; label: string; placeholder:string; type: "text" | "email" | "tel" | "select" | "textarea"; required?: boolean; options?: string[]; autoComplete?: string };
 // ===== CONTACT FORM FIELDS: TEMPORARY SAMPLE. Add, remove or reorder here. =====
 export const formFields: Field[] = [
@@ -147,7 +250,7 @@ export const formFields: Field[] = [
     name: "phone",
     label: "Phone Number",
     type: "tel",
-    placeholder: "e.g., +91 98765 43210",
+    placeholder: "Enter your number",
     required: true,
     autoComplete: "tel",
   },
@@ -157,7 +260,7 @@ export const formFields: Field[] = [
     type: "select",
     placeholder: "Choose a service",
     options: [
-      "CNC machining",
+      
       "Industrial automation",
       "Precision components",
       "Custom engineering",

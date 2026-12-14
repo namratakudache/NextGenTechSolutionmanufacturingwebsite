@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { Cog, DraftingCompass, Factory, Ruler, Settings, Wrench } from "lucide-react";
 import { whatWeDo } from "@/config/site";
+
+const serviceIcons = [DraftingCompass, Settings, Cog, Factory, Ruler, Wrench];
 
 export default function WhatWeDo() {
   const gridRef = useRef<HTMLDivElement | null>(null);
@@ -43,27 +46,26 @@ export default function WhatWeDo() {
         <p className="what-we-do-eyebrow">{whatWeDo.eyebrow}</p>
         <h2 id="what-we-do-title">{whatWeDo.title}</h2>
         <div className="what-we-do-grid" ref={gridRef}>
-          {whatWeDo.services.map((service) => (
-            <article className="what-we-do-card" key={service.title}>
-              <div
-                className="what-we-do-media"
-                role="img"
-                aria-label={`Image placeholder for ${service.title}; replace with an approved local image`}
-              >
-                <span>Image placeholder</span>
-              </div>
-              <div className="what-we-do-card-body">
-                <h3>{service.title}</h3>
-                <a
-                  className="what-we-do-link"
-                  href={service.href}
-                  aria-label={`Learn more about ${service.title}`}
-                >
-                  Learn More <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </article>
-          ))}
+          {whatWeDo.services.map((service, index) => {
+            const Icon = serviceIcons[index % serviceIcons.length];
+            return (
+              <article className="what-we-do-card" key={service.title}>
+                <div className="what-we-do-media" aria-hidden="true">
+                  <Icon />
+                </div>
+                <div className="what-we-do-card-body">
+                  <h3>{service.title}</h3>
+                  <a
+                    className="what-we-do-link"
+                    href={service.href}
+                    aria-label={`Learn more about ${service.title}`}
+                  >
+                    Learn More <span aria-hidden="true">&#8594;</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -4,6 +4,46 @@
 import { useState } from "react";
 import { formFields } from "@/config/site";
 
+const countryCallingCodes = [
+  { country: "India", code: "+91" },
+  { country: "United States", code: "+1" },
+  { country: "Canada", code: "+1" },
+  { country: "United Kingdom", code: "+44" },
+  { country: "Australia", code: "+61" },
+  { country: "New Zealand", code: "+64" },
+  { country: "United Arab Emirates", code: "+971" },
+  { country: "Saudi Arabia", code: "+966" },
+  { country: "Singapore", code: "+65" },
+  { country: "Malaysia", code: "+60" },
+  { country: "Indonesia", code: "+62" },
+  { country: "Japan", code: "+81" },
+  { country: "South Korea", code: "+82" },
+  { country: "China", code: "+86" },
+  { country: "Hong Kong", code: "+852" },
+  { country: "Thailand", code: "+66" },
+  { country: "Philippines", code: "+63" },
+  { country: "Bangladesh", code: "+880" },
+  { country: "Pakistan", code: "+92" },
+  { country: "Sri Lanka", code: "+94" },
+  { country: "Nepal", code: "+977" },
+  { country: "Germany", code: "+49" },
+  { country: "France", code: "+33" },
+  { country: "Italy", code: "+39" },
+  { country: "Spain", code: "+34" },
+  { country: "Netherlands", code: "+31" },
+  { country: "Switzerland", code: "+41" },
+  { country: "Sweden", code: "+46" },
+  { country: "South Africa", code: "+27" },
+  { country: "Nigeria", code: "+234" },
+  { country: "Egypt", code: "+20" },
+  { country: "Brazil", code: "+55" },
+  { country: "Mexico", code: "+52" },
+  { country: "Argentina", code: "+54" },
+  { country: "Turkey", code: "+90" },
+  { country: "Israel", code: "+972" },
+  { country: "Russia", code: "+7" },
+];
+
 export default function ContactForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [done, setDone] = useState(false);
@@ -18,6 +58,7 @@ export default function ContactForm() {
     const errs: Record<string, string> = {};
 
     for (const f of formFields) {
+      if (f.name === "phone") continue;
       const value = String(data.get(f.name) ?? "").trim();
 
       if (f.required && !value) {
@@ -31,11 +72,33 @@ export default function ContactForm() {
       }
     }
 
+    const callingCode = String(data.get("phoneCountryCode") ?? "+91");
+    const phoneValue = String(data.get("phoneNumber") ?? "").trim();
+    const phoneDigits = phoneValue.replace(/\D/g, "");
+    const phoneField = formFields.find((field) => field.name === "phone");
+    const allowedPhoneCharacters = /^[\d\s().-]+$/;
+    const maxNationalDigits = 15 - callingCode.replace(/\D/g, "").length;
+
+    if (phoneField?.required && !phoneValue) {
+      errs.phone = `${phoneField.label} is required.`;
+    } else if (
+      phoneValue &&
+      (!allowedPhoneCharacters.test(phoneValue) ||
+        phoneDigits.length < 4 ||
+        phoneDigits.length > maxNationalDigits)
+    ) {
+      errs.phone = `Enter a valid phone number with 4 to ${maxNationalDigits} digits for the selected country code.`;
+    }
+
     setErrors(errs);
     setDone(false);
     setSubmitError("");
 
     if (Object.keys(errs).length > 0) return;
+
+    data.set("phone", `${callingCode}${phoneDigits}`);
+    data.delete("phoneCountryCode");
+    data.delete("phoneNumber");
 
     setSending(true);
 
@@ -66,6 +129,53 @@ export default function ContactForm() {
       {formFields.map((f) => {
         const err = errors[f.name];
         const id = `f-${f.name}`;
+        if (f.name === "phone") {
+          return (
+            <div key={f.name}>
+              <label htmlFor={id}>
+                {f.label}
+                {f.required && <span className="required-star"> *</span>}
+              </label>
+              <div className="phone-field">
+                <select
+                  className="phone-country-code"
+                  id="f-phone-country-code"
+                  name="phoneCountryCode"
+                  defaultValue="+91"
+                  aria-label="Country calling code"
+                  aria-describedby={err ? `${id}-e phone-format-help` : "phone-format-help"}
+                  aria-invalid={Boolean(err)}
+                >
+                  {countryCallingCodes.map(({ country, code }) => (
+                    <option key={`${country}-${code}`} value={code}>
+                      {country} ({code})
+                    </option>
+                  ))}
+                </select>
+                <input
+                  id={id}
+                  className="phone-number"
+                  name="phoneNumber"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete={f.autoComplete}
+                  placeholder={f.placeholder}
+                  required={f.required}
+                  aria-invalid={Boolean(err)}
+                  aria-describedby={err ? `${id}-e phone-format-help` : "phone-format-help"}
+                />
+              </div>
+              {/* <p className="phone-format-help" id="phone-format-help">
+                Enter the number without the country code.
+              </p> */}
+              {err && (
+                <p className="err" id={`${id}-e`} role="alert">
+                  {err}
+                </p>
+              )}
+            </div>
+          );
+        }
         const props = {
           id,
           name: f.name,

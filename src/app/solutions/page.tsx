@@ -1,10 +1,7 @@
-import { Solutions, Capabilities } from "@/components/Sections";
+import { Solutions } from "@/components/Sections";
 
 export default function SolutionsPage() {
   return (
-    <>
-      <Solutions />
-      <Capabilities />
-    </>
+    <Solutions />
   );
 }

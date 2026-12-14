@@ -59,14 +59,14 @@ export default function Footer() {
               <FontAwesomeIcon icon={faPhone} className="footer-contact-icon" aria-hidden="true" />
               <div>
                 <span className="footer-detail-label">Phone</span>
-                <span>{site.phone}</span>
+                <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`}>{site.phone}</a>
               </div>
             </div>
             <div className="footer-contact-row">
               <FontAwesomeIcon icon={faEnvelope} className="footer-contact-icon" aria-hidden="true" />
               <div>
                 <span className="footer-detail-label">Email</span>
-                <span>{site.email}</span>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
               </div>
             </div>
             <div className="footer-contact-row">

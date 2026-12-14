@@ -116,6 +116,10 @@ export default function ProcessTimeline() {
           </div>
         )}
 
+        {/* {hasOverflow && (
+          <p className="process-scroll-hint">Use the arrows or swipe to view all steps.</p>
+        )} */}
+
         <div
           id="process-carousel"
           className="process-carousel"

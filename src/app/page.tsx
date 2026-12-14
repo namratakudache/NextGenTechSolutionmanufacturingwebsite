@@ -1,8 +1,8 @@
 import { site, isPlaceholder } from "@/config/site";
-import ContactForm from "@/components/ContactForm";
 import { Hero, HomeIntroduction } from "@/components/Sections";
 import VisionMission from "@/components/VisionMission";
 import WhatWeDo from "@/components/WhatWeDo";
+import WhyChooseUs from "@/components/WhyChooseUs";
 import CustomerLocations from "@/components/CustomerLocations";
 import ProcessTimeline from "@/components/ProcessTimeline";
 export default function Home() {
@@ -19,12 +19,7 @@ export default function Home() {
       <HomeIntroduction />
       <VisionMission />
       <WhatWeDo />
-      <section id="contact" className="section alt" aria-labelledby="h-c"><div className="wrap">
-        <h3 id="h-c">Consultation Request</h3>
-        <h2 id="h-c">Request a Custom Proposal</h2>
-        {/* <p className="note">Sample fields. The final list is set in src/config/site.ts.</p><br /> */}
-        <ContactForm />
-      </div></section>
+      <WhyChooseUs />
       <ProcessTimeline />
       <CustomerLocations />
       <section className="home-cta section" aria-labelledby="home-cta-title">

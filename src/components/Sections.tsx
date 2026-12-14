@@ -1,11 +1,37 @@
-import { hero, intro, solutions, capabilities, industries, quality, site } from "@/config/site";
-const Ph = ({ label }: { label: string }) => <div className="ph" role="img" aria-label={`Placeholder: ${label}`}>Image placeholder: {label}</div>;
+import { hero, intro, solutions } from "@/config/site";
+import { Cog, DraftingCompass, Factory, Ruler, Settings } from "lucide-react";
+const serviceIcons = [DraftingCompass, Settings, Cog, Factory, Ruler];
 export function Hero() {
   return (
-    <section className="hero" aria-labelledby="h-hero"><div className="wrap">
-      <h1 id="h-hero">{hero.headline}</h1><p>{hero.sub}</p>
-      <div className="row"><a className="btn btn-quote" href="/#contact">Request a Quote</a><a className="btn ghost" href="/#solutions">Explore solutions</a></div>
-    </div></section>
+    <section className="hero" aria-labelledby="h-hero">
+      <video
+        className="hero-video"
+        autoPlay
+        muted
+        loop
+        playsInline
+        poster="/images/hero-poster.jpg"
+        aria-hidden="true"
+      >
+        <source src="/videos/manufacturing.mp4" type="video/mp4" />
+      </video>
+
+      <div className="hero-overlay" aria-hidden="true" />
+
+      <div className="wrap">
+        <p className="hero-eyebrow">YOUR CUSTOM AUTOMATION PARTNER</p>
+        <h1 id="h-hero">{hero.headline}</h1>
+        <p>{hero.sub}</p>
+        <div className="row">
+          <a className="btn btn-quote" href="/contact">
+            Request a Quote
+          </a>
+          <a className="btn ghost" href="/solutions">
+            Explore solutions
+          </a>
+        </div>
+      </div>
+    </section>
   );
 }
 export function HomeIntroduction() {
@@ -22,13 +48,13 @@ export function HomeIntroduction() {
             a focus on engineering, quality, and dependable service.
           </p>
         </div>
-        <div
-          className="home-intro-placeholder"
-          role="img"
-          aria-label="Replaceable placeholder for an approved company image or video"
-        >
-          <span>Company image or video</span>
-          <small>Replace with approved local media</small>
+        <div className="home-intro-visual" aria-hidden="true">
+          <div className="home-intro-visual-grid">
+            <span><Factory /><b>Machining</b></span>
+            <span><Cog /><b>Automation</b></span>
+          </div>
+          <div className="home-intro-visual-line" />
+          <small>Precision Engineering</small>
         </div>
       </div>
     </section>
@@ -36,101 +62,61 @@ export function HomeIntroduction() {
 }
 export function Intro() {
   return (
-    <section id="about" className="section" aria-labelledby="h-about">
-  {/* <div className="wrap">
-      <h3 className="eyebrow">About Nextgen Tech Solution </h3>
-    <h2 id="h-about">{intro.title}</h2>
+    <section id="about" className="about-page section" aria-labelledby="h-about">
+      <div className="wrap">
+        <div className="about-layout">
+          <div className="about-copy">
+            <p className="about-eyebrow">About Nextgen Tech Solution</p>
+            <h1 id="h-about">{intro.title}</h1>
+            <div className="about-story">
+              {intro.body.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
 
-    <div style={{ maxWidth: "46rem" }}>
-      {intro.body.map((paragraph, index) => (
-        <p key={index}>{paragraph}</p>
-      ))}
-    </div>
-
-    <div className="grid">
-      {intro.values.map((v) => (
-        <div className="card" key={v.title}>
-          <div className="body">
-            <h3>{v.title}</h3>
-            <p>{v.text}</p>
+          <div className="about-media" aria-hidden="true">
+            <div className="about-media-visual">
+              <Factory />
+              <span>Precision Engineering</span>
+            </div>
           </div>
         </div>
-      ))}
-    </div>
-  </div> */}
-  <div className="wrap">
-  <div className="intro-layout">
-    <div>
-      <h3 className="eyebrow">About Nextgen Tech Solution</h3>
-      <h2 id="h-about">{intro.title}</h2>
 
-      <div className="intro-copy">
-        {intro.body.map((paragraph, index) => (
-          <p key={index}>{paragraph}</p>
-        ))}
+        <section className="about-values" aria-labelledby="about-values-title">
+          <header className="about-values-heading">
+            <p className="about-eyebrow">What guides us</p>
+            <h2 id="about-values-title">Our Values</h2>
+          </header>
+          <div className="about-values-grid">
+            {intro.values.map((value) => (
+              <article className="about-value-card" key={value.title}>
+                <span className="about-value-mark" aria-hidden="true" />
+                <h3>{value.title}</h3>
+                <p>{value.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
       </div>
-    </div>
-
-    
-      <div className="intro-media">
-  <video controls playsInline preload="metadata">
-    <source src="/videos/about-machining.mp4" type="video/mp4" />
-    Your browser does not support the video tag.
-  </video>
-</div>
-{/* <div className="intro-media">
-      <img
-        src="/images/about-machining.jpg"
-        alt="Precision machining at Nextgen Tech Solution"
-      />
-    </div> */}
-  </div>
-
-  <div className="grid">
-    {intro.values.map((v) => (
-      <div className="card" key={v.title}>
-        <div className="body">
-          <h3>{v.title}</h3>
-          <p>{v.text}</p>
-        </div>
-      </div>
-    ))}
-  </div>
-</div>
-</section>
+    </section>
   );
 }
 export function Solutions() {
   return (
-    <section id="solutions" className="section alt" aria-labelledby="h-sol"><div className="wrap">
-      <h2 id="h-sol">Solutions</h2>
-      <div className="grid">{solutions.map((s) => (
-        <article className="card" key={s.title}><Ph label={s.title} />
-          <div className="body"><h3>{s.title}</h3><p>{s.text}</p><a href={s.href}>Enquire about {s.title.toLowerCase()}</a></div></article>))}</div>
-    </div></section>
-  );
-}
-export function Capabilities() {
-  return (
-    <section id="capabilities" className="section" aria-labelledby="h-cap"><div className="wrap two">
-      <div><h2 id="h-cap">{capabilities.title}</h2><p>{capabilities.body}</p></div><Ph label="shop floor or equipment" />
-    </div></section>
-  );
-}
-export function Industries() {
-  return (
-    <section id="industries" className="section alt" aria-labelledby="h-ind"><div className="wrap">
-      <h2 id="h-ind">Industries served</h2>
-      <p className="note">Sample industries. Replace with sectors you actually serve.</p><br />
-      <div className="grid">{industries.map((i) => <div className="card" key={i}><div className="body"><h3>{i}</h3></div></div>)}</div>
-    </div></section>
-  );
-}
-export function Quality() {
-  return (
-    <section id="quality" className="section" aria-labelledby="h-q"><div className="wrap">
-      <h2 id="h-q">{quality.title}</h2><p style={{ maxWidth: "46rem" }}>{quality.body}</p>
-      {site.certifications.length > 0 && <ul aria-label="Certifications">{site.certifications.map((c) => <li key={c.name}>{c.name}</li>)}</ul>}
+    <section id="solutions" className="solutions-page section alt" aria-labelledby="h-sol"><div className="wrap">
+      <p className="solutions-eyebrow">OUR EXPERTISE</p>
+      <h1 id="h-sol">Solutions</h1>
+      <div className="solutions-grid">{solutions.map((solution, index) => {
+        const Icon = serviceIcons[index % serviceIcons.length];
+        return (
+          <article className="solution-card" key={solution.title}>
+            <span className="solution-icon" aria-hidden="true"><Icon /></span>
+            <h2>{solution.title}</h2>
+            <a href={solution.href}>Enquire about {solution.title.toLowerCase()}</a>
+          </article>
+        );
+      })}</div>
     </div></section>
   );
 }
