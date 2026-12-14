@@ -1,7 +1,7 @@
 // ============ EDITABLE CONTENT: replace every PLACEHOLDER value ============
 export const site = {
   name: "Nextgen Tech Solution", // PLACEHOLDER
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.example.com", // PLACEHOLDER domain
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://nextgentechsol.in",
   description: "Precision machining and industrial automation solutions. Custom-engineered precision parts, CNC machining, and industrial automation designed to meet your manufacturing requirements",
   directorName: "Mr. Swapnil Bhimai",
   phone: "+91 9112100809", email: "info@nextgentechsol.in", location: "Shed no. 1 & 2, Dangat Estate, NDA Rd, Shivane, Pune-411023, Maharashtra, India ", // PLACEHOLDERS
@@ -91,7 +91,7 @@ export const industriesMenu = [
   { label: "Food Industry", href: "/contact" },
   { label: "Consumer Appliance Manufacturing", href: "/contact" },
 ];
-export const hero = { headline: "Automation solutions, engineered around your process.", sub: "We design and deliver industrial automation and precision manufacturing solutions shaped around your requirements." };
+export const hero = { headline: "Precision machining and automation, built around your process.", sub: "Custom engineering, precision components, and industrial automation shaped around your manufacturing requirements." };
 export const intro = {
   title: "Precision Engineering and Industrial Automation",
 body: [
@@ -106,19 +106,19 @@ body: [
   ],
 };
 export const visionMission = {
-  vision: "To contribute to the future of manufacturing through precision engineering and practical automation solutions. To build lasting partnerships by helping customers meet their evolving production needs.",
-  mission: "To deliver precision parts and automation solutions shaped around our customers’ requirements, with a focus on quality, reliability, and collaboration.",
+  vision: "Our vision is to reshape industries and transform the way businesses operate. We aim to create a world where automation drives progress, enhances human potential, and enables a more sustainable and interconnected future.Driving innovation to build smarter, more sustainable industries.",
+  mission: "Our mission is to empower businesses with automation solutions that enhance operational efficiency, improve productivity, reduce costs, and strengthen their competitive advantage. We strive to create lasting value for our clients through high-quality, customizable automation systems and exceptional customer service.",
 };
 export const whatWeDo = {
   eyebrow: "WHAT WE DO",
   title: "Precision Solutions for Modern Manufacturing",
   services: [
-    { title: "Design & Custom Engineering", href: "/solutions" },
-    { title: "Industrial Automation", href: "/solutions" },
-    { title: "Precision Components Machining", href: "/solutions" },
-    { title: "Fabrication", href: "/solutions" },
-    { title: "Fixtures", href: "/solutions" },
-    { title: "Technical Consultancy", href: "/contact" },
+    { title: "Design & Custom Engineering", description: "Engineering support shaped around your drawings, requirements, and production needs.", href: "/solutions",image: "/images/services/design&customEngineering.jpg" },
+    { title: "Industrial Automation", description: "Automation solutions planned around your process and operating requirements.", href: "/solutions",image: "/images/services/industrial_automation.jpg" },
+    { title: "Precision Components Machining", description: "Machined components produced to the specifications agreed for your project.", href: "/solutions",image: "/images/services/precision_components_machining.jpg" },
+    { title: "Fabrication", description: "Fabrication work coordinated to your project drawings and requirements.", href: "/solutions",image: "/images/services/fabrication.jpeg" },
+    { title: "Fixtures", description: "Fixtures designed to support your manufacturing and assembly processes.", href: "/solutions" ,image: "/images/services/fixtures.jpg"},
+    { title: "Technical Consultancy", description: "Discuss a manufacturing challenge with the team before defining a project scope.", href: "/contact" ,image: "/images/services/technical_consultancy.jpg"},
   ],
 };
 export const whyChooseUs = {

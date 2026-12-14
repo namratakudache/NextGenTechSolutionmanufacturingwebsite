@@ -1,5 +1,6 @@
-import { hero, intro, solutions } from "@/config/site";
+import { intro, solutions } from "@/config/site";
 import { Cog, DraftingCompass, Factory, Ruler, Settings } from "lucide-react";
+import HeroContent from "@/components/HeroContent";
 const serviceIcons = [DraftingCompass, Settings, Cog, Factory, Ruler];
 export function Hero() {
   return (
@@ -10,7 +11,6 @@ export function Hero() {
         muted
         loop
         playsInline
-        poster="/images/hero-poster.jpg"
         aria-hidden="true"
       >
         <source src="/videos/manufacturing.mp4" type="video/mp4" />
@@ -18,19 +18,7 @@ export function Hero() {
 
       <div className="hero-overlay" aria-hidden="true" />
 
-      <div className="wrap">
-        <p className="hero-eyebrow">YOUR CUSTOM AUTOMATION PARTNER</p>
-        <h1 id="h-hero">{hero.headline}</h1>
-        <p>{hero.sub}</p>
-        <div className="row">
-          <a className="btn btn-quote" href="/contact">
-            Request a Quote
-          </a>
-          <a className="btn ghost" href="/solutions">
-            Explore solutions
-          </a>
-        </div>
-      </div>
+      <HeroContent />
     </section>
   );
 }

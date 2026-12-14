@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Check,
   Cog,
@@ -7,6 +9,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import { whyChooseUs } from "@/config/site";
+import { useScrollReveal } from "@/components/useScrollReveal";
 
 const pointIcons = {
   ruler: Ruler,
@@ -18,16 +21,17 @@ const pointIcons = {
 };
 
 export default function WhyChooseUs() {
+  const sectionRef = useScrollReveal<HTMLElement>();
   return (
-    <section className="why-choose-us section" aria-labelledby="why-choose-us-title">
+    <section ref={sectionRef} className="why-choose-us section" aria-labelledby="why-choose-us-title">
       <div className="wrap">
         <p className="why-choose-us-eyebrow">{whyChooseUs.eyebrow}</p>
-        <h2 id="why-choose-us-title">{whyChooseUs.title}</h2>
+        <h2 id="why-choose-us-title" data-scroll-reveal>{whyChooseUs.title}</h2>
         <div className="why-choose-us-grid">
           {whyChooseUs.points.map((point) => {
             const Icon = pointIcons[point.icon as keyof typeof pointIcons];
             return (
-              <article className="why-choose-us-card" key={point.title}>
+              <article className="why-choose-us-card" key={point.title} data-scroll-reveal>
                 <span className="why-choose-us-icon" aria-hidden="true">
                   <Icon />
                 </span>

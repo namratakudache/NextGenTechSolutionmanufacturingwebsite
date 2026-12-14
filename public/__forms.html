@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Form detection</title>
+  </head>
+  <body>
+    <form name="contact" method="POST" data-netlify="true">
+      <input type="hidden" name="form-name" value="contact">
+      <input name="name" type="text">
+      <input name="company" type="text">
+      <input name="email" type="email">
+      <input name="industry" type="text">
+      <input name="phone" type="tel">
+      <select name="interest">
+        <option value=""></option>
+        <option value="Industrial automation">Industrial automation</option>
+        <option value="Precision components">Precision components</option>
+        <option value="Custom engineering">Custom engineering</option>
+      </select>
+      <textarea name="message"></textarea>
+    </form>
+
+    <form name="career-application" method="POST" enctype="multipart/form-data" data-netlify="true">
+      <input type="hidden" name="form-name" value="career-application">
+      <input name="fullName" type="text">
+      <input name="email" type="email">
+      <input name="phone" type="tel">
+      <input name="experience" type="number">
+      <select name="position">
+        <option value=""></option>
+        <option value="Sr. Design Engineer – Mech">Sr. Design Engineer – Mech</option>
+        <option value="Design Engineer – Mech">Design Engineer – Mech</option>
+        <option value="Engineer Project">Engineer Project</option>
+        <option value="Engineer Quality">Engineer Quality</option>
+        <option value="Sr. Engineer – Installation & Commissioning">Sr. Engineer – Installation & Commissioning</option>
+        <option value="Other / General Application">Other / General Application</option>
+      </select>
+      <input name="resume" type="file">
+      <textarea name="coverNote"></textarea>
+      <input name="_subject" type="text">
+    </form>
+  </body>
+</html>

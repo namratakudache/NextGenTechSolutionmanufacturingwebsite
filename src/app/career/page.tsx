@@ -1,4 +1,11 @@
 import CareerApplicationForm from "@/components/CareerApplicationForm";
+import { createPageMetadata } from "@/config/metadata";
+
+export const metadata = createPageMetadata({
+  title: "Careers at Nextgen Tech Solution",
+  description: "Submit a job application to Nextgen Tech Solution using the careers form.",
+  path: "/career",
+});
 
 export default function CareerPage() {
   return (

@@ -3,20 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import { approvedCustomerLogos } from "@/config/site";
 
+const placeholderCount = 5;
+const logosPerSecond = 28;
+
 export default function CustomerLocations() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const carouselRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
-const touchResumeTimer = useRef<number | null>(null);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(true);
-  const [isHovered, setIsHovered] = useState(false);
-  const [hasFocus, setHasFocus] = useState(false);
-  const [isTouchPaused, setIsTouchPaused] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [copyCount, setCopyCount] = useState(2);
 
-  const logoCount = approvedCustomerLogos.length;
+  const logoCount = approvedCustomerLogos.length || placeholderCount;
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -45,90 +43,39 @@ const touchResumeTimer = useRef<number | null>(null);
   useEffect(() => {
     const carousel = carouselRef.current;
     const track = trackRef.current;
-    if (!carousel || !track || prefersReducedMotion) return;
+    if (!carousel || !track) return;
 
-    const updateCopies = () => {
-      const firstGroup = track.querySelector<HTMLElement>(".customer-logo-group:not(.customer-logo-group-copy)");
-      if (!firstGroup) return;
-      const trackStyles = window.getComputedStyle(track);
-      const gap = Number.parseFloat(trackStyles.columnGap || trackStyles.gap) || 0;
-      const groupWidth = firstGroup.getBoundingClientRect().width + gap;
+    const updateLayout = () => {
+      const firstGroup = track.querySelector<HTMLElement>(".customer-logo-group");
+      const firstRun = track.querySelector<HTMLElement>(".customer-logo-run");
+      if (!firstGroup || !firstRun) return;
+
+      const runStyles = window.getComputedStyle(firstRun);
+      const gap = Number.parseFloat(runStyles.columnGap || runStyles.gap) || 0;
+      const groupWidth = firstGroup.getBoundingClientRect().width;
       if (groupWidth <= 0) return;
-      const requiredCopies = Math.max(2, Math.ceil(carousel.clientWidth / groupWidth) + 1);
+
+      const requiredCopies = Math.max(2, Math.ceil((carousel.clientWidth + gap) / (groupWidth + gap)) + 1);
       setCopyCount((current) => current === requiredCopies ? current : requiredCopies);
+
+      const runWidth = firstRun.getBoundingClientRect().width;
+      if (runWidth > 0) {
+        carousel.style.setProperty("--customer-marquee-duration", `${runWidth / logosPerSecond}s`);
+      }
     };
 
-    updateCopies();
+    updateLayout();
     const resizeObserver = "ResizeObserver" in window
-      ? new ResizeObserver(updateCopies)
+      ? new ResizeObserver(updateLayout)
       : null;
     resizeObserver?.observe(carousel);
-    window.addEventListener("resize", updateCopies);
+    resizeObserver?.observe(track);
+    window.addEventListener("resize", updateLayout);
     return () => {
       resizeObserver?.disconnect();
-      window.removeEventListener("resize", updateCopies);
+      window.removeEventListener("resize", updateLayout);
     };
-  }, [prefersReducedMotion, logoCount]);
-
-  useEffect(() => {
-    const carousel = carouselRef.current;
-    const track = trackRef.current;
-    if (
-      !carousel ||
-      !track ||
-      prefersReducedMotion ||
-      !isVisible ||
-      isHovered ||
-      hasFocus ||
-      isTouchPaused ||
-      isPaused
-    ) {
-      return;
-    }
-
-    const firstGroup = track.querySelector<HTMLElement>(".customer-logo-group:not(.customer-logo-group-copy)");
-    if (!firstGroup) return;
-    const trackStyles = window.getComputedStyle(track);
-    const gap = Number.parseFloat(trackStyles.columnGap || trackStyles.gap) || 0;
-    const loopWidth = firstGroup.getBoundingClientRect().width + gap;
-    if (loopWidth <= 0 || track.scrollWidth - carousel.clientWidth < loopWidth) return;
-
-    let frame = 0;
-    let previousTime = 0;
-    const pixelsPerSecond = 28;
-    const move = (time: number) => {
-      if (previousTime === 0) previousTime = time;
-      const elapsed = Math.min((time - previousTime) / 1000, 0.05);
-      previousTime = time;
-      const position = (carousel.scrollLeft % loopWidth) + pixelsPerSecond * elapsed;
-      carousel.scrollLeft = position >= loopWidth ? position - loopWidth : position;
-      frame = window.requestAnimationFrame(move);
-    };
-
-    frame = window.requestAnimationFrame(move);
-    return () => window.cancelAnimationFrame(frame);
-  }, [prefersReducedMotion, isVisible, isHovered, hasFocus, isTouchPaused, isPaused, copyCount]);
-
-  useEffect(() => () => {
-    if (touchResumeTimer.current) window.clearTimeout(touchResumeTimer.current);
-  }, []);
-
-  function handleTouchStart() {
-    if (touchResumeTimer.current) window.clearTimeout(touchResumeTimer.current);
-    setIsTouchPaused(true);
-  }
-function handleTouchEnd() {
-  if (touchResumeTimer.current !== null) {
-    window.clearTimeout(touchResumeTimer.current);
-  }
-
-  touchResumeTimer.current = window.setTimeout(
-    () => setIsTouchPaused(false),
-    4500
-  );
-}
-
-  if (approvedCustomerLogos.length === 0) return null;
+  }, [logoCount]);
 
   return (
     <>
@@ -137,47 +84,47 @@ function handleTouchEnd() {
           <h2 id="valued-customers-title">
             Our Valuable <span>Customers</span>
           </h2>
-          {!prefersReducedMotion && (
-            <button
-              className="customer-carousel-toggle"
-              type="button"
-              aria-pressed={isPaused}
-              onClick={() => setIsPaused((paused) => !paused)}
-            >
-              {isPaused ? "Resume logo carousel" : "Pause logo carousel"}
-            </button>
-          )}
           <div
             className="customer-logo-carousel"
             ref={carouselRef}
             data-reduced-motion={prefersReducedMotion}
+            data-visible={isVisible}
             role="region"
             aria-label="Customer logos"
             aria-roledescription="carousel"
             tabIndex={0}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-            onFocusCapture={() => setHasFocus(true)}
-            onBlurCapture={(event) => {
-              const nextTarget = event.relatedTarget;
-              if (!nextTarget || !event.currentTarget.contains(nextTarget as Node)) {
-                setHasFocus(false);
-              }
-            }}
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-            onTouchCancel={handleTouchEnd}
           >
             <div className="customer-logo-track" ref={trackRef}>
-              {Array.from({ length: prefersReducedMotion ? 1 : copyCount }, (_, copyIndex) => (
+              {Array.from({ length: 2 }, (_, runIndex) => (
                 <div
-                  className={`customer-logo-group${copyIndex > 0 ? " customer-logo-group-copy" : ""}`}
-                  aria-hidden={copyIndex > 0 ? true : undefined}
-                  key={`customer-logo-group-${copyIndex}`}
+                  className={`customer-logo-run${runIndex > 0 ? " customer-logo-run-copy" : ""}`}
+                  aria-hidden={runIndex > 0 ? true : undefined}
+                  key={`customer-logo-run-${runIndex}`}
                 >
-                  {approvedCustomerLogos.map((logo) => (
-                    <div className="customer-logo-slide" key={`${logo.name}-${logo.src}`}>
-                      <img src={logo.src} alt={copyIndex === 0 ? `${logo.name} logo` : ""} />
+                  {Array.from({ length: copyCount }, (_, groupIndex) => (
+                    <div
+                      className="customer-logo-group"
+                      aria-hidden={runIndex > 0 || groupIndex > 0 ? true : undefined}
+                      key={`customer-logo-group-${runIndex}-${groupIndex}`}
+                    >
+                      {approvedCustomerLogos.length > 0
+                        ? approvedCustomerLogos.map((logo) => (
+                            <div className="customer-logo-slide" key={`${logo.name}-${logo.src}`}>
+                              <img src={logo.src} alt={runIndex === 0 && groupIndex === 0 ? `${logo.name} logo` : ""} />
+                            </div>
+                          ))
+                        : Array.from({ length: placeholderCount }, (_, index) => (
+                            <div
+                              className="customer-logo-slide customer-logo-placeholder"
+                              role={runIndex === 0 && groupIndex === 0 ? "img" : undefined}
+                              aria-label={runIndex === 0 && groupIndex === 0
+                                ? `Customer logo placeholder ${index + 1}; replace with an approved company logo`
+                                : undefined}
+                              key={`logo-placeholder-${index}`}
+                            >
+                              <span>Approved logo placeholder</span>
+                            </div>
+                          ))}
                     </div>
                   ))}
                 </div>

@@ -99,14 +99,20 @@ export default function ContactForm() {
     data.set("phone", `${callingCode}${phoneDigits}`);
     data.delete("phoneCountryCode");
     data.delete("phoneNumber");
+    data.set("form-name", "contact");
+
+    const encodedData = new URLSearchParams();
+    data.forEach((value, key) => {
+      if (typeof value === "string") encodedData.append(key, value);
+    });
 
     setSending(true);
 
     try {
-      const response = await fetch("https://formspree.io/f/mzegzyzd", {
+      const response = await fetch("/", {
         method: "POST",
-        body: data,
-        headers: { Accept: "application/json" },
+        body: encodedData.toString(),
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
       });
 
       if (!response.ok) {
@@ -125,7 +131,15 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="form" noValidate onSubmit={onSubmit}>
+    <form
+      className="form"
+      name="contact"
+      method="POST"
+      data-netlify="true"
+      noValidate
+      onSubmit={onSubmit}
+    >
+      <input type="hidden" name="form-name" value="contact" />
       {formFields.map((f) => {
         const err = errors[f.name];
         const id = `f-${f.name}`;

@@ -87,13 +87,13 @@ export default function CareerApplicationForm() {
     data.set("position", position);
     if (resume) data.set("resume", resume, resume.name);
     data.set("_subject", `Job application: ${position}`);
+    data.set("form-name", "career-application");
 
     setSending(true);
     try {
-      const response = await fetch("https://formspree.io/f/xvkrazzn", {
+      const response = await fetch("/", {
         method: "POST",
         body: data,
-        headers: { Accept: "application/json" },
       });
       if (!response.ok) {
         let detail = "";
@@ -119,7 +119,16 @@ export default function CareerApplicationForm() {
   }
 
   return (
-    <form className="career-form" noValidate onSubmit={onSubmit}>
+    <form
+      className="career-form"
+      name="career-application"
+      method="POST"
+      encType="multipart/form-data"
+      data-netlify="true"
+      noValidate
+      onSubmit={onSubmit}
+    >
+      <input type="hidden" name="form-name" value="career-application" />
       <div>
         <label htmlFor="career-full-name">Full Name <span className="required-star">*</span></label>
         <input id="career-full-name" name="fullName" type="text" autoComplete="name" required aria-invalid={Boolean(errors.fullName)} aria-describedby={errors.fullName ? "career-full-name-error" : undefined} />

@@ -5,6 +5,14 @@ import WhatWeDo from "@/components/WhatWeDo";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import CustomerLocations from "@/components/CustomerLocations";
 import ProcessTimeline from "@/components/ProcessTimeline";
+import { createPageMetadata } from "@/config/metadata";
+
+export const metadata = createPageMetadata({
+  title: "CNC Machining & Industrial Automation",
+  description: site.description,
+  path: "/",
+});
+
 export default function Home() {
   // JSON-LD only from supplied (non-placeholder) facts
   const ld: Record<string, unknown> = { "@context": "https://schema.org", "@type": "LocalBusiness", url: site.url };
@@ -19,6 +27,12 @@ export default function Home() {
       <HomeIntroduction />
       <VisionMission />
       <WhatWeDo />
+      <section className="home-inline-cta" aria-label="Discuss a project">
+        <div className="wrap home-inline-cta-inner">
+          <p>Have a drawing, specification, or production challenge?</p>
+          <a href="/contact">Talk through your project <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </section>
       <WhyChooseUs />
       <ProcessTimeline />
       <CustomerLocations />

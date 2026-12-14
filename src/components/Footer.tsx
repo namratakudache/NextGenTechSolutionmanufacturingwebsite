@@ -93,14 +93,21 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="footer-copyright">
-        <div className="wrap">
-        <p className="copy">
-  &copy; {new Date().getFullYear()}{" "}
-  <span className="copyright-brand">{site.name}</span>. All rights reserved.
-</p>
-        </div>
-      </div>
+   <div className="footer-copyright">
+  <div className="wrap footer-copyright-inner">
+    <p className="copy">
+      &copy; {new Date().getFullYear()}{" "}
+      <span className="copyright-brand">{site.name}</span>. All rights reserved.
+    </p>
+
+    <div
+      className="media-credit"
+      dangerouslySetInnerHTML={{
+        __html: `<a href="https://www.vecteezy.com/free-videos/factory">Factory Stock Videos by Vecteezy</a>`,
+      }}
+    />
+  </div>
+</div>
     </footer>
   );
 }
