@@ -1,4 +1,5 @@
 import { site, nav, whatWeDo } from "@/config/site";
+import { industries } from "@/config/industries";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faEnvelope,
@@ -17,7 +18,7 @@ export default function Footer() {
           <p>{site.description}</p>
         </div> */}
 
-        <div className="footer-grid">
+        <div className="footer-grid footer-grid-industries">
           <nav className="footer-column" aria-label="Footer quick links">
             <h3 className="footer-title">Quick Links</h3>
             <ul className="footer-links">
@@ -45,6 +46,20 @@ export default function Footer() {
               ))}
             </ul>
           </div>
+
+          <nav className="footer-column footer-industries" aria-label="Industries served">
+            <h3 className="footer-title">Industries</h3>
+            <ul className="footer-links">
+              {industries.map((industry) => (
+                <li key={industry.slug}>
+                  <a href={`/industries/${industry.slug}`}>
+                    <FontAwesomeIcon icon={faChevronRight} className="footer-link-arrow" aria-hidden="true" />
+                    {industry.shortTitle}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <address className="footer-column footer-contact">
             <h3 className="footer-title">Contact Details</h3>

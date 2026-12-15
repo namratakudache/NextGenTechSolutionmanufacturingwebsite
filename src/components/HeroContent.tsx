@@ -49,7 +49,7 @@ export default function HeroContent() {
         <a className="btn btn-quote" href="/contact">
           Request a Quote
         </a>
-        <a className="btn ghost" href="/solutions">
+        <a className="btn ghost" href="/expertise">
           Explore solutions
         </a>
       </motion.div>

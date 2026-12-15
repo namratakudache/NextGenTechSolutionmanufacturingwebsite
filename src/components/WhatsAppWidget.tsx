@@ -12,7 +12,7 @@ const wa = (text: string) => `https://wa.me/${site.whatsappNumber}?text=${encode
 
 // EDITABLE quick replies: either a site section (href) or a WhatsApp message (message)
 const replies = [
-  { label: "Products and services", href: "/solutions" },
+  { label: "Products and services", href: "/expertise" },
   { label: "Request a quote", href: "/contact" },
   { label: "Talk to our team", message: site.whatsappGreeting },
 ];

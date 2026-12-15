@@ -2,31 +2,28 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   ClipboardCheck,
-  FileText,
-  Settings,
-  PackageSearch,
-Wrench,
-Settings2,
-Truck,
-HardHat,
+  Cog,
+  FileSearch,
+  Lightbulb,
+  MessageCircle,
+  PencilRuler,
+  Search,
+  Truck,
 } from "lucide-react";
 import { ourProcess } from "@/config/site";
 
 const processIcons = {
-  quotation: FileText,
-  orderAcceptance: ClipboardCheck,
-  machineDesign: Settings,
-  designApproval: CheckCircle2,
-    procurement: PackageSearch,
-  assemblyIntegration: Wrench,
-  validation: Settings2,
-  inspectionTesting: ClipboardCheck,
-  dispatchShipping: Truck,
-  commissioning: HardHat,
+  discovery: Search,
+  research: FileSearch,
+  ideaGeneration: Lightbulb,
+  ideaDevelopment: PencilRuler,
+  revisions: ClipboardCheck,
+  execution: Cog,
+  delivery: Truck,
+  followUp: MessageCircle,
 };
 
 export default function ProcessTimeline() {
@@ -142,7 +139,9 @@ export default function ProcessTimeline() {
                   </div>
                   <div className="process-step-card">
                     <h3>{step.title}</h3>
-                    <p>{step.description}</p>
+                    {step.description.map((paragraph, paragraphIndex) => (
+                      <p key={paragraphIndex}>{paragraph}</p>
+                    ))}
                   </div>
                 </article>
               );

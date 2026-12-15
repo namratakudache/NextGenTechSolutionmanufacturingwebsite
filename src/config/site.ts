@@ -19,7 +19,7 @@ export const site = {
 export const nav = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Our Expertise", href: "/solutions" },
+  { label: "Our Expertise", href: "/expertise" },
   { label: "Industries", href: "/industries" },
   { label: "Career", href: "/career" },
   { label: "Contact", href: "/contact" },
@@ -33,63 +33,43 @@ export type ExpertiseMenuItem = {
 export const expertiseMenu: ExpertiseMenuItem[] = [
   {
     label: "Machining Services",
+    href: "/expertise/machining-services",
     children: [
-      { label: "M Grade 1", href: "/solutions" },
+      { label: "M Grade 1", href: "/expertise/machining-services#m-grade-1" },
     ],
   },
   {
     label: "Fabrication",
+    href: "/expertise/fabrication",
     children: [
-      { label: "SS Fabrication", href: "/solutions" },
-      { label: "Mild Steel", href: "/solutions" },
-      { label: "Aluminium", href: "/solutions" },
+      { label: "SS Fabrication", href: "/expertise/fabrication#ss-fabrication" },
+      { label: "Mild Steel", href: "/expertise/fabrication#mild-steel" },
+      { label: "Aluminium", href: "/expertise/fabrication#aluminium" },
     ],
   },
   {
     label: "Automated Machines",
+    href: "/expertise/automated-machines",
     children: [
-      {
-        label: "Press Machines",
-        children: [
-          { label: "Pneumatic", href: "/solutions" },
-          { label: "Hydraulic", href: "/solutions" },
-          { label: "Bearing", href: "/solutions" },
-        ],
-      },
-      { label: "Heating Chambers & Cooling Chambers", href: "/solutions" },
-      {
-        label: "Marking System / Laser Marking System",
-        children: [
-          { label: "Leak Testing System", href: "/solutions" },
-          { label: "Machine Vision System", href: "/solutions" },
-          { label: "Conveyors", href: "/solutions" },
-          { label: "Robotics", href: "/solutions" },
-        ],
-      },
+      { label: "Press Machines", href: "/expertise/automated-machines#press-machines" },
+      { label: "Marking System / Laser Marking System", href: "/expertise/automated-machines#marking-systems" },
+      { label: "Leak Testing System", href: "/expertise/automated-machines#leak-testing-system" },
+      { label: "Machine Vision System", href: "/expertise/automated-machines#machine-vision-system" },
+      { label: "Conveyors", href: "/expertise/automated-machines#conveyors" },
+      { label: "Robotics", href: "/expertise/automated-machines#robotics" },
     ],
   },
   {
     label: "Engineered Solutions for Factory Automation",
+    href: "/expertise/engineered-solutions",
     children: [
-      {
-        label: "Mechanical Design Services",
-        children: [
-          { label: "Machinery & Automated System Design", href: "/solutions" },
-        ],
-      },
-      { label: "Special Purpose Machines (SPM)", href: "/solutions" },
-      { label: "Machining and Fabrication", href: "/solutions" },
-      { label: "Fixtures", href: "/solutions" },
+      { label: "Mechanical Design Services", href: "/expertise/engineered-solutions#mechanical-design-services" },
+      { label: "Machinery & Automated System Design", href: "/expertise/engineered-solutions#machinery-design" },
+      { label: "Special Purpose Machines (SPM)", href: "/expertise/engineered-solutions#special-purpose-machines" },
+      { label: "Machining and Fabrication", href: "/expertise/engineered-solutions#machining-fabrication" },
+      { label: "Fixtures", href: "/expertise/engineered-solutions#fixtures" },
     ],
   },
-];
-export const industriesMenu = [
-  { label: "Automation Industries", href: "/contact" },
-  { label: "Automation", href: "/contact" },
-  { label: "General Industrial", href: "/contact" },
-  { label: "Oil & Gas Industry", href: "/contact" },
-  { label: "Food Industry", href: "/contact" },
-  { label: "Consumer Appliance Manufacturing", href: "/contact" },
 ];
 export const hero = { headline: "Precision machining and automation, built around your process.", sub: "Custom engineering, precision components, and industrial automation shaped around your manufacturing requirements." };
 export const intro = {
@@ -113,11 +93,11 @@ export const whatWeDo = {
   eyebrow: "WHAT WE DO",
   title: "Precision Solutions for Modern Manufacturing",
   services: [
-    { title: "Design & Custom Engineering", description: "Engineering support shaped around your drawings, requirements, and production needs.", href: "/solutions",image: "/images/services/design&customEngineering.jpg" },
-    { title: "Industrial Automation", description: "Automation solutions planned around your process and operating requirements.", href: "/solutions",image: "/images/services/industrial_automation.jpg" },
-    { title: "Precision Components Machining", description: "Machined components produced to the specifications agreed for your project.", href: "/solutions",image: "/images/services/precision_components_machining.jpg" },
-    { title: "Fabrication", description: "Fabrication work coordinated to your project drawings and requirements.", href: "/solutions",image: "/images/services/fabrication.jpeg" },
-    { title: "Fixtures", description: "Fixtures designed to support your manufacturing and assembly processes.", href: "/solutions" ,image: "/images/services/fixtures.jpg"},
+    { title: "Design & Custom Engineering", description: "Engineering support shaped around your drawings, requirements, and production needs.", href: "/expertise/engineered-solutions",image: "/images/services/design&customEngineering.jpg" },
+    { title: "Industrial Automation", description: "Automation solutions planned around your process and operating requirements.", href: "/expertise/automated-machines",image: "/images/services/industrial_automation.jpg" },
+    { title: "Precision Components Machining", description: "Machined components produced to the specifications agreed for your project.", href: "/expertise/machining-services",image: "/images/services/precision_components_machining.jpg" },
+    { title: "Fabrication", description: "Fabrication work coordinated to your project drawings and requirements.", href: "/expertise/fabrication",image: "/images/services/fabrication.jpeg" },
+    { title: "Fixtures", description: "Fixtures designed to support your manufacturing and assembly processes.", href: "/expertise/engineered-solutions#fixtures" ,image: "/images/services/fixtures.jpg"},
     { title: "Technical Consultancy", description: "Discuss a manufacturing challenge with the team before defining a project scope.", href: "/contact" ,image: "/images/services/technical_consultancy.jpg"},
   ],
 };
@@ -158,54 +138,67 @@ export const whyChooseUs = {
   ],
 };
 export const approvedCustomerLogos: { name: string; src: string }[] = [];
-// Draft process content for client verification; keep titles, descriptions, and icon keys editable.
 export const ourProcess = {
   eyebrow: "OUR PROCESS",
   title: "Our Main Processes",
   steps: [
     {
-      title: "Request for Quotation",
-      description: "Feasibility study, concept layout design, and detailed budgetary proposal based on client specifications.",
-      icon: "quotation",
+      title: "Discovery",
+      description: [
+        "Collaboration with clients to ensure clarity of goals & requirements.",
+        "Recommendations on the problems.",
+      ],
+      icon: "discovery",
     },
     {
-      title: "Order Acceptance",
-      description: "Technical and commercial alignment, specification sign-off, and formal project kickoff.",
-      icon: "orderAcceptance",
+      title: "Research",
+      description: [
+        "Looking into the companies requirements and the audience to which we are trying to reach.",
+      ],
+      icon: "research",
     },
     {
-      title: "Machine Design",
-      description: "3D modeling of mechanical structures, electrical schematic design, and digital validation/simulation.",
-      icon: "machineDesign",
+      title: "Idea Generation",
+      description: [
+        "Looking into possible executions by brainstorming multiple ideas.",
+      ],
+      icon: "ideaGeneration",
     },
     {
-      title: "Design Approval",
-      description: "Collaborative reviews with client engineering teams, incorporating feedback for final design freeze.",
-      icon: "designApproval",
+      title: "Idea Development",
+      description: [
+        "Optimising the ideas, having decisions on them & implementing it into rough draft.",
+      ],
+      icon: "ideaDevelopment",
     },
-    {title:"Procurement Process",
-      description:"Sourcing high-grade raw materials, custom-machined components, and industry-standard electronics.",
-      icon:"procurement"
+    {
+      title: "Revisions",
+      description: [
+        "Having an alignment with the client to revision & final approvals.",
+      ],
+      icon: "revisions",
     },
-    {title:"Assembly & Integration",
-      description:"Mechanical assembly, pneumatic/hydraulic piping, control panel wiring, and sensor integration on shop floor.",
-      icon:"assemblyIntegration"
+    {
+      title: "Execution",
+      description: [
+        "Detailing of all the required parameters by implementing all optimal processes to get required results & final testings.",
+      ],
+      icon: "execution",
     },
-    {title:"Validation",
-      description:"PLC and HMI programming, signal validation, dry run sequence checks, and logic calibration.",
-      icon:"validation"
+    {
+      title: "Delivery",
+      description: [
+        "Managing all the aspects of on time delivery of final product for output according to vendor timelines.",
+      ],
+      icon: "delivery",
     },
-    {title:"Inspection & Testing",
-      description:"Rigorous Internal Factory Acceptance Test (FAT) with actual parts to guarantee performance.",
-      icon:"inspectionTesting"
-    },
-    {title:"Dispatch & Shipping",
-      description:"Seaworthy/industrial vacuum packing, rust prevention, secure container loading, and shipment logistics.",
-      icon:"dispatchShipping"
-    },
-    {title:"Commissioning at Site",
-      description:"Site installation, Site Acceptance Test (SAT), customer team training, and production support.",
-      icon:"commissioning"
+    {
+      title: "Follow Up",
+      description: [
+        "Review of goals & outcomes for overall client satisfaction.",
+        "Providing recommendation on follow up actions.",
+      ],
+      icon: "followUp",
     },
   ],
 } as const;
