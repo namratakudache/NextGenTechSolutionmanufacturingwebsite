@@ -9,8 +9,8 @@ export const site = {
     { label: "Facebook", href: "https://www.facebook.com/your-company-page" },
   { label: "Instagram", href: "https://www.instagram.com/namratakudache2709/" },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/your-company" },
-  { label: "YouTube", href: "https://www.youtube.com/@your-company" },] as { label: string; href: string }[], // Add verified social links only.
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "9112100809", // digits only, e.g. 15551234567
+  ] as { label: string; href: string }[], // Add verified social links only.
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "9112100809", 
   whatsappGreeting: "Hello, I would like to know more about your services.",
   // Structured data is emitted only for fields that are filled in (not bracketed placeholders).
   address: "",
@@ -32,46 +32,81 @@ export type ExpertiseMenuItem = {
 
 export const expertiseMenu: ExpertiseMenuItem[] = [
   {
-    label: "Machining Services",
+    label: "Design Services & Technical Consultancy",
     href: "/expertise/machining-services",
     children: [
-      { label: "M Grade 1", href: "/expertise/machining-services#m-grade-1" },
+{ label: "Concept Development & Industrial Design", href: "/expertise/machining-services#concept-development" },
+{ label: "SPM & Fixture Design", href: "/expertise/machining-services#spm-fixture-design" },
+{ label: "3D CAD Modelling & 2D Drafting", href: "/expertise/machining-services#3d-cad-modelling" },
+{ label: "Reverse Engineering", href: "/expertise/machining-services#reverse-engineering" },
+{ label: "Legacy Data Migration", href: "/expertise/machining-services#legacy-data-migration" },
+{ label: "Technical Consultancy", href: "/expertise/machining-services#technical-consultancy" },
+
     ],
   },
+
   {
-    label: "Fabrication",
-    href: "/expertise/fabrication",
-    children: [
-      { label: "SS Fabrication", href: "/expertise/fabrication#ss-fabrication" },
-      { label: "Mild Steel", href: "/expertise/fabrication#mild-steel" },
-      { label: "Aluminium", href: "/expertise/fabrication#aluminium" },
-    ],
-  },
-  {
-    label: "Automated Machines",
+    label: "Industrial Automation",
     href: "/expertise/automated-machines",
     children: [
-      { label: "Press Machines", href: "/expertise/automated-machines#press-machines" },
-      { label: "Marking System / Laser Marking System", href: "/expertise/automated-machines#marking-systems" },
-      { label: "Leak Testing System", href: "/expertise/automated-machines#leak-testing-system" },
-      { label: "Machine Vision System", href: "/expertise/automated-machines#machine-vision-system" },
-      { label: "Conveyors", href: "/expertise/automated-machines#conveyors" },
-      { label: "Robotics", href: "/expertise/automated-machines#robotics" },
+  { label: "Press Machines", href: "/expertise/automated-machines#press-machines" },
+{ label: "Assembly & Fastening Systems", href: "/expertise/automated-machines#assembly-fastening" },
+{ label: "Customised Machining Units", href: "/expertise/automated-machines#customised-machining-units" },
+{ label: "Marking & Traceability Systems", href: "/expertise/automated-machines#marking-systems" },
+{ label: "Testing & Inspection Systems", href: "/expertise/automated-machines#testing-inspection" },
+{ label: "Robotics", href: "/expertise/automated-machines#robotics" },
+{ label: "Material Handling Systems", href: "/expertise/automated-machines#material-handling" },
+{ label: "End-of-Line (EOL) Systems", href: "/expertise/automated-machines#eol" },
+{ label: "Other Customised Systems", href: "/expertise/automated-machines#other-customised-systems" },
+    
     ],
   },
-  {
-    label: "Engineered Solutions for Factory Automation",
-    href: "/expertise/engineered-solutions",
+   {
+    label: "Fixtures",
+    href: "/expertise/fixtures",
     children: [
-      { label: "Mechanical Design Services", href: "/expertise/engineered-solutions#mechanical-design-services" },
-      { label: "Machinery & Automated System Design", href: "/expertise/engineered-solutions#machinery-design" },
-      { label: "Special Purpose Machines (SPM)", href: "/expertise/engineered-solutions#special-purpose-machines" },
-      { label: "Machining and Fabrication", href: "/expertise/engineered-solutions#machining-fabrication" },
-      { label: "Fixtures", href: "/expertise/engineered-solutions#fixtures" },
+    { label: "VMC Fixtures", href: "/expertise/fixtures#vmc-fixtures" },
+{ label: "CNC Fixtures", href: "/expertise/fixtures#cnc-fixtures" },
+{ label: "Welding Fixtures", href: "/expertise/fixtures#welding-fixtures" },
+{ label: "Pneumatic & Hydraulic Fixtures", href: "/expertise/fixtures#pneumatic-hydraulic-fixtures" },
+{ label: "Checking Fixtures", href: "/expertise/fixtures#checking-fixtures" },
+{ label: "Workholding Fixtures", href: "/expertise/fixtures#workholding-fixtures" },
     ],
   },
+{
+  label: "Precision Component Machining & Fabrication",
+  href: "/expertise/fabrication",
+  children: [
+    {
+      label: "Machining",
+      href: "/expertise/fabrication#machining",
+    },
+     {
+      label: "CNC Turning",
+      href: "/expertise/fabrication#cnc-turning",
+    },
+     {
+      label: "CNC Milling & Drilling",
+      href: "/expertise/fabrication#cnc-milling-drilling",
+    },
+     {
+      label: "Conventional Machining",
+      href: "/expertise/fabrication#conventional-machining",
+    },
+    {
+      label: "Fabrication",
+      href: "/expertise/fabrication",
+      children: [
+        { label: "SS", href: "/expertise/fabrication#ss-fabrication" },
+        { label: "MS", href: "/expertise/fabrication#mild-steel" },
+        { label: "Aluminium", href: "/expertise/fabrication#aluminium" },
+      ],
+    },
+  ],
+},
+
 ];
-export const hero = { headline: "Precision machining and automation, built around your process.", sub: "Custom engineering, precision components, and industrial automation shaped around your manufacturing requirements." };
+export const hero = { headline: "Industrial Automation Precision machining and automation, built around your process.", sub: "Custom engineering, precision components, and industrial automation shaped around your manufacturing requirements." };
 export const intro = {
   title: "Precision Engineering and Industrial Automation",
 body: [
@@ -93,13 +128,57 @@ export const whatWeDo = {
   eyebrow: "WHAT WE DO",
   title: "Precision Solutions for Modern Manufacturing",
   services: [
-    { title: "Design & Custom Engineering", description: "Engineering support shaped around your drawings, requirements, and production needs.", href: "/expertise/engineered-solutions",image: "/images/services/design&customEngineering.jpg" },
-    { title: "Industrial Automation", description: "Automation solutions planned around your process and operating requirements.", href: "/expertise/automated-machines",image: "/images/services/industrial_automation.jpg" },
-    { title: "Precision Components Machining", description: "Machined components produced to the specifications agreed for your project.", href: "/expertise/machining-services",image: "/images/services/precision_components_machining.jpg" },
-    { title: "Fabrication", description: "Fabrication work coordinated to your project drawings and requirements.", href: "/expertise/fabrication",image: "/images/services/fabrication.jpeg" },
-    { title: "Fixtures", description: "Fixtures designed to support your manufacturing and assembly processes.", href: "/expertise/engineered-solutions#fixtures" ,image: "/images/services/fixtures.jpg"},
-    { title: "Technical Consultancy", description: "Discuss a manufacturing challenge with the team before defining a project scope.", href: "/contact" ,image: "/images/services/technical_consultancy.jpg"},
-  ],
+    
+{
+  title: "Design Services & Technical Consultancy",
+  description: "Engineering design and technical expertise to turn ideas into production-ready solutions.",
+  href: "/expertise/engineered-solutions",
+  image: "/images/services/design&customEngineering.jpg"
+},
+{
+  title: "Industrial Automation",
+  description: "Custom automation systems that enhance productivity, precision, and operational efficiency.",
+  href: "/expertise/automated-machines",
+  image: "/images/services/industrial_automation.jpg"
+},
+{
+  title: "Fixtures",
+  description: "Precision-engineered fixtures for accurate positioning and reliable workholding.",
+  href: "/expertise/machining-services",
+  image: "/images/services/precision_components_machining.jpg"
+},
+{
+  title: "Precision Component Machining & Fabrication",
+  description: "Precision-machined components and fabrication solutions built to exact specifications.",
+  href: "/expertise/fabrication",
+  image: "/images/services/fabrication.jpeg"
+}
+
+  // {
+  //   title: "Design Services & Technical Consultancy",
+  //   description: "From concept development to detailed engineering, we provide design expertise and technical guidance to turn your ideas into practical, production-ready solutions.",
+  //   href: "/expertise/engineered-solutions",
+  //   image: "/images/services/design&customEngineering.jpg"
+  // },
+  // {
+  //   title: "Industrial Automation",
+  //   description: "We design and develop customised automation systems that improve production efficiency, accuracy, consistency, and overall operational performance.",
+  //   href: "/expertise/automated-machines",
+  //   image: "/images/services/industrial_automation.jpg"
+  // },
+  // {
+  //   title: "Fixtures",
+  //   description: "We design and manufacture precision-engineered fixtures that ensure accurate positioning, secure workholding, and consistent results across machining and manufacturing operations.",
+  //   href: "/expertise/machining-services",
+  //   image: "/images/services/precision_components_machining.jpg"
+  // },
+  // {
+  //   title: "Precision Component Machining & Fabrication",
+  //   description: "We deliver precision-machined components and customised fabrication solutions, manufactured to meet exact specifications, dimensional accuracy, and quality requirements.",
+  //   href: "/expertise/fabrication",
+  //   image: "/images/services/fabrication.jpeg"
+  // }
+]
 };
 export const whyChooseUs = {
   eyebrow: "WHY CHOOSE US",
@@ -111,7 +190,7 @@ export const whyChooseUs = {
       icon: "ruler",
     },
     {
-      title: "Machining and automation expertise",
+      title: "Manufacturing expertise",
       description: "Access precision machining, custom engineering, and industrial automation solutions through one team.",
       icon: "gear",
     },
@@ -126,18 +205,39 @@ export const whyChooseUs = {
       icon: "check",
     },
     {
-      title: "Project support",
+      title: "Project support and Service support",
       description: "Get support and communication throughout the stages agreed for your project.",
       icon: "support",
     },
     {
-      title: "Practical manufacturing focus",
-      description: "We aim to provide solutions that address real production needs and fit your operating environment.",
+      title: "On Time Delivery",
+      description: "We are committed to delivering every project on time, maintaining the highest standards of quality, and ensuring reliable execution at every stage.",
       icon: "factory",
     },
   ],
 };
-export const approvedCustomerLogos: { name: string; src: string }[] = [];
+export const approvedCustomerLogos: { name: string; src: string }[] = [
+    { name: "Saideep Moulding Industries", src: "/images/customers/Picture1.png" },
+  { name: "Peppermint robotics", src: "/images/customers/Picture2.png" },
+  { name: "Stanley", src: "/images/customers/Piture3.png" },
+  { name: "Southco", src: "/images/customers/Picture4.png" },
+  { name: "", src: "/images/customers/Picture5.png" },
+  { name: "Customer 6", src: "/images/customers/Picture6.png" },
+{ name: "Customer 7", src: "/images/customers/Picture7.png" },
+{ name: "Customer 8", src: "/images/customers/Picture8.png" },
+{ name: "Customer 9", src: "/images/customers/Picture9.png" },
+{ name: "Customer 10", src: "/images/customers/Picture10.png" },
+{ name: "Customer 11", src: "/images/customers/Picture11.png" },
+{ name: "Customer 12", src: "/images/customers/Picture12.png" },
+{ name: "Customer 13", src: "/images/customers/Picture13.png" },
+{ name: "Customer 14", src: "/images/customers/Picture14.png" },
+{ name: "Customer 15", src: "/images/customers/Picture15.png" },
+{ name: "Customer 16", src: "/images/customers/Picture16.png" },
+{ name: "Customer 17", src: "/images/customers/Picture17.png" },
+{ name: "Customer 18", src: "/images/customers/Picture18.png" },
+{ name: "Customer 19", src: "/images/customers/Picture19.png" },
+{ name: "Customer 20", src: "/images/customers/Picture20.png" },
+];
 export const ourProcess = {
   eyebrow: "OUR PROCESS",
   title: "Our Main Processes",
@@ -203,11 +303,15 @@ export const ourProcess = {
   ],
 } as const;
 export const solutions = [
-  { title: "Design Services" }, { title: "Industrial automation" },
-  { title: "Precision components Machining" }, { title: "Fabrication" },{ title: "Fixtures" },{ title: "Custom engineering" },
+  { title: "Design Services & Technical Consultancy" },
+  { title: "Industrial Automation" },
+  { title: "Fixtures" },
+  { title: "Precision Component Machining & Fabrication" },
 ].map((s) => ({ ...s, href: "/contact" }));
 export type Field = { name: string; label: string; placeholder:string; type: "text" | "email" | "tel" | "select" | "textarea"; required?: boolean; options?: string[]; autoComplete?: string };
+
 // ===== CONTACT FORM FIELDS: TEMPORARY SAMPLE. Add, remove or reorder here. =====
+
 export const formFields: Field[] = [
   {
     name: "name",
@@ -253,9 +357,11 @@ export const formFields: Field[] = [
     type: "select",
     placeholder: "Choose a service",
     options: [
-      
+      "Design Services",
       "Industrial automation",
-      "Precision components",
+      "Fixtures",
+      "Precision components Machining",
+      "Fabrication",
       "Custom engineering",
     ],
   },

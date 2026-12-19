@@ -16,7 +16,7 @@ export default function ContactPage() {
           <h1 id="contact-title">Request a Custom Proposal</h1>
           <p className="contact-intro">Describe your project and the outcome you need. Our team will review your enquiry and get back to you.</p>
         </header>
-        <p className="contact-prep"><strong>For a faster project review:</strong> share a drawing or specification, estimated quantity, material, and target timeline when available.</p>
+        <p className="contact-prep"><strong>For a faster project review:</strong> share a requirement, quantity, order value and target timeline when available.</p>
         <ContactForm />
       </div>
     </section>

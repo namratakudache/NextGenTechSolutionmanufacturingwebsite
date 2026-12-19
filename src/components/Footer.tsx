@@ -52,7 +52,7 @@ export default function Footer() {
             <ul className="footer-links">
               {industries.map((industry) => (
                 <li key={industry.slug}>
-                  <a href={`/industries/${industry.slug}`}>
+                  <a href={`/industries#industry-${industry.slug}`}>
                     <FontAwesomeIcon icon={faChevronRight} className="footer-link-arrow" aria-hidden="true" />
                     {industry.shortTitle}
                   </a>

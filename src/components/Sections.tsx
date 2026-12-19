@@ -27,13 +27,26 @@ export function HomeIntroduction() {
     <section className="home-intro section" aria-labelledby="h-home-intro">
       <div className="wrap home-intro-layout">
         <div className="home-intro-copy">
-          <p className="eyebrow">Welcome to NextGenTech Solution</p>
+          <p className="eyebrow">Welcome to NextGen Tech Solution</p>
           <h2 id="h-home-intro">{intro.title}</h2>
+           <p>
+            Established in 2021, Nextgen Tech Solution specializes in Mechanical Design Services, 
+            Industrial Automation, Fixtures, Precision components machining and fabrication etc. 
+      
+            We design and develop industrial automated and semi-automated
+            machines, alongside precision components manufactured using CNC,
+            VMC, conventional machining, and fabrication processes.
+          </p>
+
+    
+
           <p>
-            Nextgen Tech Solution provides precision manufacturing and industrial
-            automation solutions tailored to customer requirements. We work with
-            clients to understand their specifications and support projects with
-            a focus on engineering, quality, and dependable service.
+            Backed by a well-equipped manufacturing facility and an experienced
+            team, we provide comprehensive engineering and design solutions
+            tailored to customer requirements.
+             With a commitment to quality, innovation, and engineering excellence,
+            we deliver robust, efficient, and reliable solutions that help our
+            clients to achieve their manufacturing goals.
           </p>
         </div>
         <div className="home-intro-visual" aria-hidden="true">

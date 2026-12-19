@@ -35,7 +35,7 @@ export default function HeroContent() {
       animate="visible"
     >
       <motion.p className="hero-eyebrow" variants={labelVariants}>
-        PRECISION MACHINING &middot; INDUSTRIAL AUTOMATION
+        INDUSTRIAL AUTOMATION &middot; PRECISION MACHINING &middot; FABRICATION
       </motion.p>
       <motion.h1 id="h-hero" variants={itemVariants}>
         <span className="hero-title-line">Precision machining and </span>

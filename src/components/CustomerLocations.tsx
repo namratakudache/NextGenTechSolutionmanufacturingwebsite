@@ -111,6 +111,7 @@ export default function CustomerLocations() {
                         ? approvedCustomerLogos.map((logo) => (
                             <div className="customer-logo-slide" key={`${logo.name}-${logo.src}`}>
                               <img src={logo.src} alt={runIndex === 0 && groupIndex === 0 ? `${logo.name} logo` : ""} />
+                              <span className="customer-logo-name">{logo.name.trim()}</span>
                             </div>
                           ))
                         : Array.from({ length: placeholderCount }, (_, index) => (

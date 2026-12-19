@@ -97,7 +97,24 @@ export default function Header() {
   const expertiseButtonRef = useRef<HTMLButtonElement | null>(null);
   const industriesButtonRef = useRef<HTMLButtonElement | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
+  const expertiseCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const industriesCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  function cancelExpertiseClose() {
+    if (expertiseCloseTimerRef.current) {
+      clearTimeout(expertiseCloseTimerRef.current);
+      expertiseCloseTimerRef.current = null;
+    }
+  }
+
+  function scheduleExpertiseClose() {
+    if (!window.matchMedia("(min-width: 1101px)").matches) return;
+    cancelExpertiseClose();
+    expertiseCloseTimerRef.current = setTimeout(() => {
+      setExpertiseOpen(false);
+      expertiseCloseTimerRef.current = null;
+    }, 250);
+  }
 
   function cancelIndustriesClose() {
     if (industriesCloseTimerRef.current) {
@@ -126,10 +143,12 @@ export default function Header() {
     setExpertiseOpen(false);
     setIndustriesOpen(false);
     setIndustriesPinned(false);
+    cancelExpertiseClose();
     cancelIndustriesClose();
   }, [pathname]);
 
   useEffect(() => () => {
+    if (expertiseCloseTimerRef.current) clearTimeout(expertiseCloseTimerRef.current);
     if (industriesCloseTimerRef.current) clearTimeout(industriesCloseTimerRef.current);
   }, []);
 
@@ -137,6 +156,7 @@ export default function Header() {
     if (!expertiseOpen && !industriesOpen) return;
     function closeOnOutsidePointer(event: PointerEvent) {
       if (!headerRef.current?.contains(event.target as Node)) {
+        cancelExpertiseClose();
         setExpertiseOpen(false);
         setIndustriesOpen(false);
         setIndustriesPinned(false);
@@ -149,6 +169,7 @@ export default function Header() {
   }, [expertiseOpen, industriesOpen, open]);
 
   function closeMenu(returnFocus = false) {
+    cancelExpertiseClose();
     cancelIndustriesClose();
     setOpen(false);
     setExpertiseOpen(false);
@@ -158,6 +179,7 @@ export default function Header() {
   }
 
   function closeExpertise(returnFocus = false) {
+    cancelExpertiseClose();
     setExpertiseOpen(false);
     if (returnFocus) expertiseButtonRef.current?.focus();
   }
@@ -223,7 +245,7 @@ export default function Header() {
         <button ref={menuButtonRef} type="button" className="burger" aria-label={open ? "Close navigation menu" : "Open navigation menu"} aria-expanded={open} aria-controls="nav" onClick={() => open ? closeMenu() : setOpen(true)}>{open ? "Close" : "Menu"}</button>
         <nav id="nav" aria-label="Main" className={`nav${open ? " open" : ""}`}>
           {nav.map((n) => n.href === "/expertise" ? (
-            <div className="nav-expertise" key={n.href} onMouseEnter={() => { if (window.matchMedia("(min-width: 1101px)").matches) setExpertiseOpen(true); }} onMouseLeave={() => { if (window.matchMedia("(min-width: 1101px)").matches) setExpertiseOpen(false); }}>
+            <div className="nav-expertise" key={n.href} onMouseEnter={() => { if (window.matchMedia("(min-width: 1101px)").matches) { cancelExpertiseClose(); setExpertiseOpen(true); } }} onMouseLeave={scheduleExpertiseClose}>
               <a href={n.href} aria-current={n.href === pathname ? "page" : undefined} onClick={() => closeMenu()}>{n.label}</a>
               <button
                 ref={expertiseButtonRef}
@@ -234,6 +256,7 @@ export default function Header() {
                 aria-controls="expertise-mega-menu"
                 onClick={() => {
                   cancelIndustriesClose();
+                  cancelExpertiseClose();
                   setIndustriesOpen(false);
                   setIndustriesPinned(false);
                   setExpertiseOpen((isOpen) => !isOpen);
@@ -241,7 +264,7 @@ export default function Header() {
               >
                 <ChevronDown aria-hidden="true" />
               </button>
-              <div id="expertise-mega-menu" className={`mega-menu expertise-mega-menu${expertiseOpen ? " is-open" : ""}`} aria-hidden={!expertiseOpen} inert={!expertiseOpen}>
+              <div id="expertise-mega-menu" className={`mega-menu expertise-mega-menu${expertiseOpen ? " is-open" : ""}`} aria-hidden={!expertiseOpen} inert={!expertiseOpen} onMouseEnter={cancelExpertiseClose} onMouseLeave={scheduleExpertiseClose}>
                 <nav className="mega-menu-desktop" aria-label="Our Expertise">
                   {expertiseMenu.map((category) => (
                     <section className="mega-menu-category" key={category.label}>
@@ -314,7 +337,7 @@ export default function Header() {
                 <a className="mega-menu-view-all industry-menu-view-all" href="/industries" onClick={() => open ? closeMenu() : closeIndustries()}>VIEW ALL INDUSTRIES <span aria-hidden="true">→</span></a>
                 <nav className="industry-menu-mobile" aria-label="Industries">
                   {industryMenuItems.map((industry) => <details className="industry-mobile-item" key={industry.slug}>
-                    <summary>{industry.title}</summary>
+                    <summary><a href={industry.href} onClick={() => closeMenu()}>{industry.title}</a></summary>
                     <a href={industry.href} onClick={() => closeMenu()}>Explore {industry.title} <ArrowRight aria-hidden="true" /></a>
                   </details>)}
                   <a className="industry-mobile-view-all" href="/industries" onClick={() => closeMenu()}>View all industries <ArrowRight aria-hidden="true" /></a>

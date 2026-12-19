@@ -10,6 +10,7 @@ export type IndustryProfile = {
   capabilities: IndustryCapability[];
   gallery: string[];
   complianceNote?: string;
+  image: string;
 };
 
 export const industries: IndustryProfile[] = [
@@ -18,6 +19,7 @@ export const industries: IndustryProfile[] = [
     description: "Supporting automotive manufacturing requirements through precision engineering, specialised machinery, component manufacturing, and automation solutions.",
     imageLabel: "Automotive manufacturing assembly line with robotic arms and vehicle production equipment",
     introduction: "The automotive industry requires precision, consistency, and efficient manufacturing processes. Engineering and automation solutions play an important role in supporting modern automotive production environments.",
+    image: "/images/industries-served/automotive-industries.jpg",
     focus: [
       { title: "Automotive Manufacturing", description: "Discuss process layouts, production targets, and station interfaces to define a suitable engineering scope.", imageLabel: "Automotive assembly line" },
       { title: "Component Manufacturing", description: "Machining, fabrication, fixtures, and automation can be considered against confirmed drawings and component requirements.", imageLabel: "Automotive component production" },
@@ -26,7 +28,7 @@ export const industries: IndustryProfile[] = [
       { title: "Material Handling Solutions", description: "Discuss movement and transfer requirements between production and assembly operations.", imageLabel: "Automotive material handling" },
     ],
     capabilities: [
-      { label: "Machining Services", href: "/expertise/machining-services" },
+      { label: "Precision Component Machining & Fabrication", href: "/expertise/fabrication" },
       { label: "Fabrication", href: "/expertise/fabrication" },
       { label: "Automated Machines", href: "/expertise/automated-machines" },
       { label: "Engineered Solutions", href: "/expertise/engineered-solutions#mechanical-design-services" },
@@ -39,6 +41,7 @@ export const industries: IndustryProfile[] = [
     description: "Supporting industrial automation requirements through automated machinery, mechanical design, robotic systems, and customised engineering solutions.",
     imageLabel: "Industrial automation facility with robotic arms and automated production systems",
     introduction: "Industrial automation helps improve manufacturing efficiency, process consistency, and operational productivity through specialised machinery and integrated engineering solutions.",
+   image: "/images/industries-served/automation.jpg",
     focus: [
       { title: "Automated Production Systems", description: "Define a project scope around the manufacturing process, required sequence, equipment interfaces, and operating conditions.", imageLabel: "Automated production line" },
       { title: "Special Purpose Machines", description: "Explore dedicated machinery concepts for a defined production, assembly, or process requirement.", imageLabel: "Custom automated machinery" },
@@ -62,6 +65,7 @@ export const industries: IndustryProfile[] = [
     description: "Providing engineering and manufacturing capabilities for diverse industrial applications, including machinery, fabricated components, and specialised production equipment.",
     imageLabel: "Large industrial manufacturing facility with machinery and production equipment",
     introduction: "General industrial manufacturing involves diverse production processes, machinery, fabricated structures, and specialised equipment. Engineering capabilities support the development of solutions for varied industrial requirements.",
+   image: "/images/industries-served/general-industrial.jpg",
     focus: [
       { title: "Industrial Machinery", description: "Review equipment requirements, process needs, and operating interfaces when defining machinery scope.", imageLabel: "Heavy industrial machinery" },
       { title: "Precision Components", description: "Machined component requirements can be discussed against approved drawings and specifications.", imageLabel: "Industrial precision components" },
@@ -70,7 +74,7 @@ export const industries: IndustryProfile[] = [
       { title: "Manufacturing Support Systems", description: "Fixtures, handling equipment, and automation can be considered against the production workflow.", imageLabel: "Manufacturing support systems" },
     ],
     capabilities: [
-      { label: "Machining Services", href: "/expertise/machining-services" },
+      { label: "Precision Component Machining & Fabrication", href: "/expertise/fabrication" },
       { label: "Fabrication", href: "/expertise/fabrication" },
       { label: "Automated Machines", href: "/expertise/automated-machines" },
       { label: "Fixtures", href: "/expertise/engineered-solutions#fixtures" },
@@ -83,6 +87,7 @@ export const industries: IndustryProfile[] = [
     description: "Supporting industrial equipment and manufacturing requirements for oil and gas applications through engineering, fabrication, and specialised industrial solutions.",
     imageLabel: "Industrial oil and gas processing facility with pipelines and heavy industrial equipment",
     introduction: "The oil and gas industry operates in demanding industrial environments where equipment reliability, engineering precision, and quality manufacturing are essential.",
+    image: "/images/industries-served/oil-gas-industries.jpg",
     focus: [
       { title: "Industrial Equipment Manufacturing", description: "Equipment requirements can be reviewed against the intended application, operating conditions, and approved design scope.", imageLabel: "Oil and gas industrial equipment" },
       { title: "Metal Fabrication", description: "Fabrication requirements can be discussed by material, drawings, dimensions, and project specifications.", imageLabel: "Heavy industrial fabrication" },
@@ -92,7 +97,7 @@ export const industries: IndustryProfile[] = [
     ],
     capabilities: [
       { label: "Fabrication", href: "/expertise/fabrication" },
-      { label: "Machining Services", href: "/expertise/machining-services" },
+      { label: "Precision Component Machining & Fabrication", href: "/expertise/fabrication" },
       { label: "Engineered Solutions", href: "/expertise/engineered-solutions" },
       { label: "Special Purpose Machines", href: "/expertise/engineered-solutions#special-purpose-machines" },
     ],
@@ -104,6 +109,7 @@ export const industries: IndustryProfile[] = [
     description: "Supporting food industry operations through industrial machinery, fabrication, material handling, and automation-related solutions.",
     imageLabel: "Modern food processing and packaging production facility",
     introduction: "Food manufacturing requires efficient processing, reliable equipment, and organised production systems. Engineering and automation solutions can support manufacturing, packaging, and material handling operations.",
+    image: "/images/industries-served/food-industry.jpeg",
     focus: [
       { title: "Food Processing Equipment", description: "Equipment requirements can be discussed around process steps, production needs, and approved project specifications.", imageLabel: "Food processing machinery" },
       { title: "Automated Production Systems", description: "Automation concepts can be scoped around the production sequence and relevant equipment interfaces.", imageLabel: "Food automated production line" },
@@ -127,6 +133,7 @@ export const industries: IndustryProfile[] = [
     description: "Supporting consumer appliance manufacturing through specialised machinery, precision components, assembly fixtures, and automated production solutions.",
     imageLabel: "Consumer appliance manufacturing assembly line",
     introduction: "Consumer appliance manufacturing involves precision components, repeatable assembly processes, and efficient production systems. Specialised machinery and automation can support these manufacturing requirements.",
+      image: "/images/industries-served/consumer-appliances.jpg",
     focus: [
       { title: "Appliance Component Manufacturing", description: "Component requirements can be discussed against approved drawings, material details, and manufacturing specifications.", imageLabel: "Home appliance component production" },
       { title: "Automated Assembly Systems", description: "Explore equipment concepts based on assembly sequence, product handling, and production targets.", imageLabel: "Appliance assembly operations" },
@@ -136,7 +143,7 @@ export const industries: IndustryProfile[] = [
       { title: "Material Handling Systems", description: "Plan the transfer and movement of components between manufacturing and assembly steps.", imageLabel: "Appliance material handling system" },
     ],
     capabilities: [
-      { label: "Machining Services", href: "/expertise/machining-services" },
+      { label: "Precision Component Machining & Fabrication", href: "/expertise/fabrication" },
       { label: "Automated Machines", href: "/expertise/automated-machines" },
       { label: "Machine Vision", href: "/expertise/automated-machines#machine-vision-system" },
       { label: "Robotics", href: "/expertise/automated-machines#robotics" },
