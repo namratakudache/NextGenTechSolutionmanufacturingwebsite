@@ -112,18 +112,27 @@ export default function ContactForm() {
     setSending(true);
 
     try {
-      const response = await fetch("/", {
+      const response = await fetch("/__forms.html", {
         method: "POST",
         body: encodedData.toString(),
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
       });
 
-      if (!response.ok) {
-        throw new Error("Form submission failed");
-      }
+     if (!response.ok) {
+  throw new Error("Form submission failed");
+}
 
-      setDone(true);
-      form.reset();
+const responseText = await response.text();
+
+if (
+  responseText.toLowerCase().includes("server action not found") ||
+  responseText.toLowerCase().includes("<!doctype html>")
+) {
+  throw new Error("Unexpected response from the server");
+}
+
+setDone(true);
+form.reset();
     } catch {
       setSubmitError(
         "Your enquiry could not be sent. Please try again or contact us directly."
@@ -142,6 +151,7 @@ export default function ContactForm() {
       data-netlify="true"
       noValidate
       onSubmit={onSubmit}
+      action="/__forms.html"
     >
       <input type="hidden" name="form-name" value="contact" />
       {formFields.map((f) => {
@@ -183,9 +193,7 @@ export default function ContactForm() {
                   aria-describedby={err ? `${id}-e phone-format-help` : "phone-format-help"}
                 />
               </div>
-              {/* <p className="phone-format-help" id="phone-format-help">
-                Enter the number without the country code.
-              </p> */}
+            
               {err && (
                 <p className="err" id={`${id}-e`} role="alert">
                   {err}
