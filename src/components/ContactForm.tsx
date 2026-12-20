@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRef, useState } from "react";
@@ -49,18 +48,22 @@ export default function ContactForm() {
   const [done, setDone] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [sending, setSending] = useState(false);
+
   const submissionLock = useRef(false);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+
     if (submissionLock.current) return;
 
     const form = e.currentTarget;
     const data = new FormData(form);
     const errs: Record<string, string> = {};
 
+    // Validate configured form fields
     for (const f of formFields) {
       if (f.name === "phone") continue;
+
       const value = String(data.get(f.name) ?? "").trim();
 
       if (f.required && !value) {
@@ -74,20 +77,35 @@ export default function ContactForm() {
       }
     }
 
+    // Validate phone number
     const callingCode = String(data.get("phoneCountryCode") ?? "+91");
     const phoneValue = String(data.get("phoneNumber") ?? "").trim();
     const phoneDigits = phoneValue.replace(/\D/g, "");
-    const phoneField = formFields.find((field) => field.name === "phone");
-    const allowedPhoneCharacters = /^[\d\s().-]+$/;
-    const maxNationalDigits = 15 - callingCode.replace(/\D/g, "").length;
 
-    if (phoneField?.required && !phoneValue) {
+    const phoneField = formFields.find(
+      (field) => field.name === "phone"
+    );
+
+    const validCallingCode = countryCallingCodes.some(
+      (item) => item.code === callingCode
+    );
+
+    const allowedPhoneCharacters = /^[\d\s().-]+$/;
+
+    const maxNationalDigits =
+      15 - callingCode.replace(/\D/g, "").length;
+
+    if (!validCallingCode) {
+      errs.phone = "Select a valid country calling code.";
+    } else if (phoneField?.required && !phoneValue) {
       errs.phone = `${phoneField.label} is required.`;
     } else if (
       phoneValue &&
-      (!allowedPhoneCharacters.test(phoneValue) ||
+      (
+        !allowedPhoneCharacters.test(phoneValue) ||
         phoneDigits.length < 4 ||
-        phoneDigits.length > maxNationalDigits)
+        phoneDigits.length > maxNationalDigits
+      )
     ) {
       errs.phone = `Enter a valid phone number with 4 to ${maxNationalDigits} digits for the selected country code.`;
     }
@@ -98,14 +116,20 @@ export default function ContactForm() {
 
     if (Object.keys(errs).length > 0) return;
 
+    // Prepare Netlify submission data
     data.set("phone", `${callingCode}${phoneDigits}`);
     data.delete("phoneCountryCode");
     data.delete("phoneNumber");
+
     data.set("form-name", "contact");
 
+    // Convert FormData to URL-encoded format
     const encodedData = new URLSearchParams();
+
     data.forEach((value, key) => {
-      if (typeof value === "string") encodedData.append(key, value);
+      if (typeof value === "string") {
+        encodedData.append(key, value);
+      }
     });
 
     submissionLock.current = true;
@@ -115,24 +139,29 @@ export default function ContactForm() {
       const response = await fetch("/__forms.html", {
         method: "POST",
         body: encodedData.toString(),
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
       });
 
-     if (!response.ok) {
-  throw new Error("Form submission failed");
-}
+      if (!response.ok) {
+        throw new Error("Form submission failed");
+      }
 
-const responseText = await response.text();
+      const responseText = await response.text();
 
-if (
-  responseText.toLowerCase().includes("server action not found") ||
-  responseText.toLowerCase().includes("<!doctype html>")
-) {
-  throw new Error("Unexpected response from the server");
-}
+      if (
+        responseText.toLowerCase().includes("server action not found")
+      ) {
+        throw new Error("Unexpected response from the server");
+      }
 
-setDone(true);
-form.reset();
+      // Successful submission
+      setDone(true);
+      setSubmitError("");
+      setErrors({});
+
+      form.reset();
     } catch {
       setSubmitError(
         "Your enquiry could not be sent. Please try again or contact us directly."
@@ -153,17 +182,26 @@ form.reset();
       onSubmit={onSubmit}
       action="/__forms.html"
     >
-      <input type="hidden" name="form-name" value="contact" />
+      <input
+        type="hidden"
+        name="form-name"
+        value="contact"
+      />
+
       {formFields.map((f) => {
         const err = errors[f.name];
         const id = `f-${f.name}`;
+
         if (f.name === "phone") {
           return (
             <div key={f.name}>
               <label htmlFor={id}>
                 {f.label}
-                {f.required && <span className="required-star"> *</span>}
+                {f.required && (
+                  <span className="required-star"> *</span>
+                )}
               </label>
+
               <div className="phone-field">
                 <select
                   className="phone-country-code"
@@ -171,15 +209,23 @@ form.reset();
                   name="phoneCountryCode"
                   defaultValue="+91"
                   aria-label="Country calling code"
-                  aria-describedby={err ? `${id}-e phone-format-help` : "phone-format-help"}
+                  aria-describedby={
+                    err
+                      ? `${id}-e phone-format-help`
+                      : "phone-format-help"
+                  }
                   aria-invalid={Boolean(err)}
                 >
                   {countryCallingCodes.map(({ country, code }) => (
-                    <option key={`${country}-${code}`} value={code}>
+                    <option
+                      key={`${country}-${code}`}
+                      value={code}
+                    >
                       {country} ({code})
                     </option>
                   ))}
                 </select>
+
                 <input
                   id={id}
                   className="phone-number"
@@ -190,18 +236,27 @@ form.reset();
                   placeholder={f.placeholder}
                   required={f.required}
                   aria-invalid={Boolean(err)}
-                  aria-describedby={err ? `${id}-e phone-format-help` : "phone-format-help"}
+                  aria-describedby={
+                    err
+                      ? `${id}-e phone-format-help`
+                      : "phone-format-help"
+                  }
                 />
               </div>
-            
+
               {err && (
-                <p className="err" id={`${id}-e`} role="alert">
+                <p
+                  className="err"
+                  id={`${id}-e`}
+                  role="alert"
+                >
                   {err}
                 </p>
               )}
             </div>
           );
         }
+
         const props = {
           id,
           name: f.name,
@@ -215,25 +270,43 @@ form.reset();
           <div key={f.name}>
             <label htmlFor={id}>
               {f.label}
-         {f.required && <span className="required-star"> *</span>}
+              {f.required && (
+                <span className="required-star"> *</span>
+              )}
             </label>
-{f.type === "textarea" ? (
-  <textarea rows={5} placeholder={f.placeholder} {...props} />
-) : f.type === "select" ? (
-  <select {...props} defaultValue="">
-    <option value="">{f.placeholder || "Choose an option"}</option>
-    {f.options?.map((option) => (
-      <option key={option} value={option}>
-        {option}
-      </option>
-    ))}
-  </select>
-) : (
-  <input type={f.type} placeholder={f.placeholder} {...props} />
-)}
+
+            {f.type === "textarea" ? (
+              <textarea
+                rows={5}
+                placeholder={f.placeholder}
+                {...props}
+              />
+            ) : f.type === "select" ? (
+              <select {...props} defaultValue="">
+                <option value="">
+                  {f.placeholder || "Choose an option"}
+                </option>
+
+                {f.options?.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <input
+                type={f.type}
+                placeholder={f.placeholder}
+                {...props}
+              />
+            )}
 
             {err && (
-              <p className="err" id={`${id}-e`} role="alert">
+              <p
+                className="err"
+                id={`${id}-e`}
+                role="alert"
+              >
                 {err}
               </p>
             )}
@@ -241,13 +314,26 @@ form.reset();
         );
       })}
 
-      <button className="btn" type="submit" disabled={sending}>
+      <button
+        className="btn"
+        type="submit"
+        disabled={sending}
+      >
         {sending ? "Sending…" : "Send enquiry"}
       </button>
 
       <div role="status" aria-live="polite">
-        {done && <p className="note">Thanks — your enquiry was sent.</p>}
-        {submitError && <p className="err">{submitError}</p>}
+        {done && (
+          <p className="note">
+            Thanks — your enquiry was sent.
+          </p>
+        )}
+
+        {submitError && (
+          <p className="err">
+            {submitError}
+          </p>
+        )}
       </div>
     </form>
   );
