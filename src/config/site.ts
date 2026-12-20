@@ -8,7 +8,7 @@ export const site = {
   socials: [   { label: "WhatsApp", href: "https://wa.me/919112100809" },
     { label: "Facebook", href: "https://www.facebook.com/your-company-page" },
   { label: "Instagram", href: "https://www.instagram.com/namratakudache2709/" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/your-company" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/nextgen-tech-solution/" },
   ] as { label: string; href: string }[], // Add verified social links only.
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "9112100809", 
   whatsappGreeting: "Hello, I would like to know more about your services.",
