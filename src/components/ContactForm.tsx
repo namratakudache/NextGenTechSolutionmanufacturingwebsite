@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { formFields } from "@/config/site";
 
 const countryCallingCodes = [
@@ -49,9 +49,11 @@ export default function ContactForm() {
   const [done, setDone] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [sending, setSending] = useState(false);
+  const submissionLock = useRef(false);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (submissionLock.current) return;
 
     const form = e.currentTarget;
     const data = new FormData(form);
@@ -106,6 +108,7 @@ export default function ContactForm() {
       if (typeof value === "string") encodedData.append(key, value);
     });
 
+    submissionLock.current = true;
     setSending(true);
 
     try {
@@ -126,6 +129,7 @@ export default function ContactForm() {
         "Your enquiry could not be sent. Please try again or contact us directly."
       );
     } finally {
+      submissionLock.current = false;
       setSending(false);
     }
   }

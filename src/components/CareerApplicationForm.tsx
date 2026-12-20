@@ -28,6 +28,7 @@ export default function CareerApplicationForm() {
   const [done, setDone] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const resumeInputRef = useRef<HTMLInputElement>(null);
+  const submissionLock = useRef(false);
 
   function validateResume(file: File | undefined): string {
     if (!file) return "Attach a resume to continue.";
@@ -51,6 +52,7 @@ export default function CareerApplicationForm() {
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submissionLock.current) return;
     const form = event.currentTarget;
     const data = new FormData(form);
     const nextErrors: ApplicationErrors = {};
@@ -89,6 +91,7 @@ export default function CareerApplicationForm() {
     data.set("_subject", `Job application: ${position}`);
     data.set("form-name", "career-application");
 
+    submissionLock.current = true;
     setSending(true);
     try {
       const response = await fetch("/", {
@@ -114,6 +117,7 @@ export default function CareerApplicationForm() {
       const message = error instanceof Error ? error.message : "The application could not be sent.";
       setSubmitError(`${message} Please try again or contact us directly.`);
     } finally {
+      submissionLock.current = false;
       setSending(false);
     }
   }
