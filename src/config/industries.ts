@@ -154,4 +154,8 @@ export const industries: IndustryProfile[] = [
   },
 ];
 
-export const industryMenuItems = industries.map(({ slug, title, shortTitle, imageLabel }, index) => ({ slug, title: shortTitle || title, href: `/industries/${slug}`, imageLabel, number: String(index + 1).padStart(2, "0") }));
+export const industryMenuItems = industries.map(({ slug, title, shortTitle }) => ({
+  slug,
+  title: shortTitle || title,
+  href: `/industries#industry-${slug}`,
+}));

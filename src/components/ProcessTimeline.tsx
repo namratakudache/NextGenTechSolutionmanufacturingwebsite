@@ -28,29 +28,106 @@ const processIcons = {
 
 export default function ProcessTimeline() {
   const carouselRef = useRef<HTMLDivElement | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const firstSetRef = useRef<HTMLDivElement | null>(null);
+  const frameRef = useRef<number | null>(null);
+  const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hoveredRef = useRef(false);
+  const focusedRef = useRef(false);
+  const touchingRef = useRef(false);
   const [hasOverflow, setHasOverflow] = useState(false);
   const [canScrollPrevious, setCanScrollPrevious] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(true);
+  const [autoplayPaused, setAutoplayPaused] = useState(true);
+
+  const clearResumeTimer = useCallback(() => {
+    if (resumeTimerRef.current) {
+      clearTimeout(resumeTimerRef.current);
+      resumeTimerRef.current = null;
+    }
+  }, []);
+
+  const pauseAutoplay = useCallback(() => {
+    clearResumeTimer();
+    setAutoplayPaused(true);
+  }, [clearResumeTimer]);
+
+  const resumeAutoplayIfIdle = useCallback(() => {
+    if (!hoveredRef.current && !focusedRef.current && !touchingRef.current) {
+      setAutoplayPaused(false);
+    }
+  }, []);
+
+  const scheduleResume = useCallback((delay = 1800) => {
+    clearResumeTimer();
+    resumeTimerRef.current = setTimeout(() => {
+      touchingRef.current = false;
+      resumeAutoplayIfIdle();
+      resumeTimerRef.current = null;
+    }, delay);
+  }, [clearResumeTimer, resumeAutoplayIfIdle]);
 
   const updateControls = useCallback(() => {
     const carousel = carouselRef.current;
     if (!carousel) return;
     const overflow = carousel.scrollWidth > carousel.clientWidth + 1;
     setHasOverflow(overflow);
-    setCanScrollPrevious(overflow && carousel.scrollLeft > 1);
+    setCanScrollPrevious(overflow && (!prefersReducedMotion || carousel.scrollLeft > 1));
     setCanScrollNext(
-      overflow && carousel.scrollLeft + carousel.clientWidth < carousel.scrollWidth - 1,
+      overflow && (!prefersReducedMotion || carousel.scrollLeft + carousel.clientWidth < carousel.scrollWidth - 1),
     );
-  }, []);
+  }, [prefersReducedMotion]);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
+    const updatePreference = () => {
+      setPrefersReducedMotion(mediaQuery.matches);
+      setAutoplayPaused(mediaQuery.matches);
+    };
     updatePreference();
     mediaQuery.addEventListener("change", updatePreference);
     return () => mediaQuery.removeEventListener("change", updatePreference);
   }, []);
+
+  useEffect(() => {
+    const carousel = carouselRef.current;
+    const track = trackRef.current;
+    const firstSet = firstSetRef.current;
+    if (!carousel || !track || !firstSet || prefersReducedMotion) return;
+
+    let lastTime = 0;
+    let loopDistance = 0;
+    const updateDistance = () => {
+      const trackStyle = window.getComputedStyle(track);
+      const gap = Number.parseFloat(trackStyle.columnGap || trackStyle.gap || "0") || 0;
+      loopDistance = firstSet.getBoundingClientRect().width + gap;
+    };
+
+    updateDistance();
+    const resizeObserver = "ResizeObserver" in window ? new ResizeObserver(updateDistance) : null;
+    resizeObserver?.observe(firstSet);
+    window.addEventListener("resize", updateDistance);
+
+    const animate = (time: number) => {
+      if (lastTime && !autoplayPaused && !document.hidden && loopDistance > 0) {
+        const elapsed = Math.min(time - lastTime, 50);
+        carousel.scrollLeft += elapsed * 0.026;
+        while (carousel.scrollLeft >= loopDistance) carousel.scrollLeft -= loopDistance;
+        while (carousel.scrollLeft < 0) carousel.scrollLeft += loopDistance;
+      }
+      lastTime = time;
+      frameRef.current = window.requestAnimationFrame(animate);
+    };
+
+    frameRef.current = window.requestAnimationFrame(animate);
+    return () => {
+      if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current);
+      frameRef.current = null;
+      resizeObserver?.disconnect();
+      window.removeEventListener("resize", updateDistance);
+    };
+  }, [autoplayPaused, prefersReducedMotion]);
 
   useEffect(() => {
     const carousel = carouselRef.current;
@@ -69,6 +146,8 @@ export default function ProcessTimeline() {
     };
   }, [updateControls]);
 
+  useEffect(() => () => clearResumeTimer(), [clearResumeTimer]);
+
   function scrollCarousel(direction: -1 | 1) {
     const carousel = carouselRef.current;
     const firstCard = carousel?.querySelector<HTMLElement>(".process-step");
@@ -76,11 +155,51 @@ export default function ProcessTimeline() {
     const track = firstCard.parentElement;
     const styles = track ? window.getComputedStyle(track) : null;
     const gap = Number.parseFloat(styles?.columnGap || styles?.gap || "0") || 0;
+    const amount = firstCard.getBoundingClientRect().width + gap;
+    pauseAutoplay();
+    if (direction < 0 && carousel.scrollLeft < amount && !prefersReducedMotion) {
+      const firstSet = firstSetRef.current;
+      const trackElement = trackRef.current;
+      if (firstSet && trackElement) {
+        const trackStyle = window.getComputedStyle(trackElement);
+        const trackGap = Number.parseFloat(trackStyle.columnGap || trackStyle.gap || "0") || 0;
+        carousel.scrollLeft = firstSet.getBoundingClientRect().width + trackGap;
+      }
+    }
     carousel.scrollBy({
-      left: direction * (firstCard.getBoundingClientRect().width + gap),
+      left: direction * amount,
       behavior: prefersReducedMotion ? "auto" : "smooth",
     });
+    scheduleResume();
   }
+
+  function renderSteps(isClone = false) {
+    return ourProcess.steps.map((step, index) => {
+      const Icon = processIcons[step.icon];
+      return (
+        <article className="process-step" key={`${isClone ? "copy-" : ""}${step.title}`}>
+          <div className="process-marker">
+            <Icon aria-hidden="true" />
+            <span aria-label={`Step ${index + 1}`}>
+              {String(index + 1).padStart(2, "0")}
+            </span>
+          </div>
+          <div className="process-step-card">
+            <h3>{step.title}</h3>
+            {step.description.map((paragraph, paragraphIndex) => (
+              <p key={paragraphIndex}>{paragraph}</p>
+            ))}
+          </div>
+        </article>
+      );
+    });
+  }
+
+  const carouselClassName = [
+    "process-carousel",
+    prefersReducedMotion ? "is-static" : "",
+    autoplayPaused ? "is-paused" : "is-animating",
+  ].filter(Boolean).join(" ");
 
   return (
     <section className="process-section section" aria-labelledby="process-title">
@@ -119,33 +238,45 @@ export default function ProcessTimeline() {
 
         <div
           id="process-carousel"
-          className="process-carousel"
+          className={carouselClassName}
           ref={carouselRef}
           role="region"
           aria-label="Our main processes"
           tabIndex={0}
           onScroll={updateControls}
+          onMouseEnter={() => {
+            hoveredRef.current = true;
+            pauseAutoplay();
+          }}
+          onMouseLeave={() => {
+            hoveredRef.current = false;
+            resumeAutoplayIfIdle();
+          }}
+          onFocus={() => {
+            focusedRef.current = true;
+            pauseAutoplay();
+          }}
+          onBlur={(event) => {
+            if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+            focusedRef.current = false;
+            resumeAutoplayIfIdle();
+          }}
+          onTouchStart={() => {
+            touchingRef.current = true;
+            pauseAutoplay();
+          }}
+          onTouchEnd={() => scheduleResume(2200)}
+          onTouchCancel={() => scheduleResume(2200)}
+          onWheel={() => {
+            pauseAutoplay();
+            scheduleResume(1400);
+          }}
         >
-          <div className="process-track">
-            {ourProcess.steps.map((step, index) => {
-              const Icon = processIcons[step.icon];
-              return (
-                <article className="process-step" key={step.title}>
-                  <div className="process-marker">
-                    <Icon aria-hidden="true" />
-                    <span aria-label={`Step ${index + 1}`}>
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                  <div className="process-step-card">
-                    <h3>{step.title}</h3>
-                    {step.description.map((paragraph, paragraphIndex) => (
-                      <p key={paragraphIndex}>{paragraph}</p>
-                    ))}
-                  </div>
-                </article>
-              );
-            })}
+          <div className="process-track" ref={trackRef}>
+            <div className="process-set" ref={firstSetRef}>{renderSteps()}</div>
+            <div className="process-set process-set-clone" aria-hidden="true" inert>
+              {renderSteps(true)}
+            </div>
           </div>
         </div>
       </div>

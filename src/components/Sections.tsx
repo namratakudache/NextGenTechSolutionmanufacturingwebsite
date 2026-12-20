@@ -28,7 +28,7 @@ export function HomeIntroduction() {
       <div className="wrap home-intro-layout">
         <div className="home-intro-copy">
           <p className="eyebrow">Welcome to NextGen Tech Solution</p>
-          <h2 id="h-home-intro">{intro.title}</h2>
+          <h3 id="h-home-intro">{intro.title}</h3>
            <p>
             Established in 2021, Nextgen Tech Solution specializes in Mechanical Design Services, 
             Industrial Automation, Fixtures, Precision components machining and fabrication etc. 

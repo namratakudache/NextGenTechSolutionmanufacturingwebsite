@@ -106,9 +106,12 @@ export const expertiseMenu: ExpertiseMenuItem[] = [
 },
 
 ];
-export const hero = { headline: "Industrial Automation Precision machining and automation, built around your process.", sub: "Custom engineering, precision components, and industrial automation shaped around your manufacturing requirements." };
+export const hero = {
+  headline: "Precision machining\nand automation,\nbuilt around your process.",
+  sub: "Industrial automation, precision components, and custom engineering tailored to your manufacturing requirements.",
+};
 export const intro = {
-  title: "Precision Engineering and Industrial Automation",
+  title: "Industrial Automation and Precision Engineering",
 body: [
   "Founded in 2021, NextGenTech Solution provides precision manufacturing and industrial automation solutions tailored to customer requirements. We work with clients to understand their specifications and support projects with a focus on engineering, quality, and dependable service.",
   "Our solutions include precision parts, CNC machining, industrial automation, and custom engineering. From understanding project requirements to delivering the agreed solution, we aim to help customers improve their manufacturing processes and meet their production needs.",
@@ -145,7 +148,7 @@ export const whatWeDo = {
   title: "Fixtures",
   description: "Precision-engineered fixtures for accurate positioning and reliable workholding.",
   href: "/expertise/machining-services",
-  image: "/images/services/precision_components_machining.jpg"
+  image: "/images/fixtures/fixure.png"
 },
 {
   title: "Precision Component Machining & Fabrication",
@@ -219,7 +222,7 @@ export const whyChooseUs = {
 export const approvedCustomerLogos: { name: string; src: string }[] = [
     { name: "Saideep Moulding Industries", src: "/images/customers/Picture1.png" },
   { name: "Peppermint robotics", src: "/images/customers/Picture2.png" },
-  { name: "Stanley", src: "/images/customers/Piture3.png" },
+  { name: "Stanley", src: "/images/customers/Picture3.png" },
   { name: "Southco", src: "/images/customers/Picture4.png" },
   { name: "", src: "/images/customers/Picture5.png" },
   { name: "Customer 6", src: "/images/customers/Picture6.png" },

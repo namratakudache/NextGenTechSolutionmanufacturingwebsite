@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { site, nav, expertiseMenu, type ExpertiseMenuItem } from "@/config/site";
 import { industryMenuItems } from "@/config/industries";
-import { ArrowRight, ChevronDown, Factory } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faPhone,
@@ -327,19 +327,14 @@ export default function Header() {
               >
                 <nav className="industry-menu-grid" aria-label="Industries">
                   {industryMenuItems.map((industry) => (
-                    <a className="industry-menu-card" href={industry.href} key={industry.slug} onClick={() => open ? closeMenu() : closeIndustries()}>
-                      <span className="industry-menu-thumb" aria-hidden="true"><Factory /><i>{industry.number}</i></span>
-                      <span className="industry-menu-card-title">{industry.title}</span>
-                      <ArrowRight className="industry-menu-arrow" aria-hidden="true" />
+                    <a className="industry-menu-link" href={industry.href} key={industry.slug} onClick={() => open ? closeMenu() : closeIndustries()}>
+                      {industry.title}
                     </a>
                   ))}
                 </nav>
                 <a className="mega-menu-view-all industry-menu-view-all" href="/industries" onClick={() => open ? closeMenu() : closeIndustries()}>VIEW ALL INDUSTRIES <span aria-hidden="true">→</span></a>
                 <nav className="industry-menu-mobile" aria-label="Industries">
-                  {industryMenuItems.map((industry) => <details className="industry-mobile-item" key={industry.slug}>
-                    <summary><a href={industry.href} onClick={() => closeMenu()}>{industry.title}</a></summary>
-                    <a href={industry.href} onClick={() => closeMenu()}>Explore {industry.title} <ArrowRight aria-hidden="true" /></a>
-                  </details>)}
+                  {industryMenuItems.map((industry) => <a className="industry-mobile-link" href={industry.href} key={industry.slug} onClick={() => closeMenu()}>{industry.title}</a>)}
                   <a className="industry-mobile-view-all" href="/industries" onClick={() => closeMenu()}>View all industries <ArrowRight aria-hidden="true" /></a>
                 </nav>
               </div>

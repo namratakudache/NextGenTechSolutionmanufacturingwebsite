@@ -1,6 +1,7 @@
 import ExpertiseImagePlaceholder from "@/components/ExpertiseImagePlaceholder";
 import { capabilityCards, expertiseCategories, industrialAutomationSubcategories, type ExpertiseCategory, type ExpertiseService, type ExpertiseSubcategory } from "@/config/expertise";
 import { ArrowDownRight, ArrowRight, DraftingCompass, Factory, Cog, Settings2 } from "lucide-react";
+import ExpertiseServiceImage from "@/components/ExpertiseServiceImage";
 
 const features = [
   { title: "Engineering focused", text: "Start with the operating requirement, drawings, and constraints defined for each project.", Icon: DraftingCompass },
@@ -44,7 +45,7 @@ export function ExpertiseLandingPage() {
   alt={card.title}
   className="expertise-card-photo"
   loading="lazy"
-/><span className="expertise-card-number">{card.number}</span></div>
+/></div>
           <div className="expertise-card-copy"><h3>{card.title}</h3><p>{card.description}</p><span className="expertise-card-link">Explore more <ArrowRight aria-hidden="true" /></span></div>
         </a>)}</div>
       </div>
@@ -60,13 +61,32 @@ export function ExpertiseLandingPage() {
 }
 
 function ServiceSection({ service, index }: { service: ExpertiseService; index: number }) {
-  return <article id={service.id} className={`expertise-service${index % 2 ? " expertise-service-reverse" : ""}`}>
-    <ExpertiseImagePlaceholder label={service.imageLabel} />
-    <div className="expertise-service-copy"><p className="expertise-kicker">Capability {String(index + 1).padStart(2, "0")}</p><h3>{service.title}</h3><p>{service.description}</p>
-      <div className="expertise-detail-grid"><div><h4>Applications</h4><p>{service.applications ?? "Discuss the intended application with our engineering team."}</p></div><div><h4>Technical Information</h4><p>{service.technical ?? "Technical details can be confirmed during project scoping."}</p></div></div>
-      <a className="expertise-text-link" href="/contact">Enquire about {service.title} <ArrowRight aria-hidden="true" /></a>
-    </div>
-  </article>;
+  return (
+    <article
+      id={service.id}
+      className={`expertise-service${index % 2 ? " expertise-service-reverse" : ""}`}
+    >
+      <ExpertiseServiceImage src={service.image} alt={service.title} />
+
+      <div className="expertise-service-copy">
+        <p className="expertise-kicker">
+          Capability {String(index + 1).padStart(2, "0")}
+        </p>
+
+        <h3>{service.title}</h3>
+        <p>{service.description}</p>
+
+        {(service.applications || service.technical) && <div className="expertise-detail-grid">
+          {service.applications && <div><h4>Applications</h4><p>{service.applications}</p></div>}
+          {service.technical && <div><h4>Technical Information</h4><p>{service.technical}</p></div>}
+        </div>}
+
+        <a className="expertise-text-link" href="/contact">
+          Enquire about {service.title} <ArrowRight aria-hidden="true" />
+        </a>
+      </div>
+    </article>
+  );
 }
 
 function Services({ category }: { category: ExpertiseCategory }) {
@@ -81,11 +101,13 @@ export function ExpertiseCategoryPage({ category }: { category: ExpertiseCategor
   const related = expertiseCategories.filter((item) => item.slug !== category.slug).slice(0, 3);
   return <div className="expertise-page expertise-detail-page">
     <section className="expertise-detail-hero" aria-labelledby="expertise-detail-title"><div className="expertise-detail-visual" aria-hidden="true"><div className="expertise-blueprint-lines" /></div><div className="expertise-detail-overlay" /><div className="wrap expertise-detail-content"><Breadcrumbs current={category.title} /><p className="expertise-eyebrow">Our Capabilities</p><h1 id="expertise-detail-title">{category.title}</h1><p>{category.description}</p><a className="expertise-button" href="/contact">Request a Quote <ArrowRight aria-hidden="true" /></a></div></section>
-    <section className="expertise-category-intro section"><div className="wrap expertise-category-intro-grid"><div><p className="expertise-kicker">{category.title}</p><h2>Engineering shaped around the requirement</h2><p>{category.description}</p><p>{category.overview}</p></div><div className="expertise-category-intro-note"><span>01</span><p>Project scope, technical information, and applications should be confirmed for each requirement.</p></div></div></section>
-    <section className="expertise-service-content section" aria-labelledby="expertise-services-title"><div className="wrap"><header className="expertise-section-heading"><div><p className="expertise-kicker">Services & Capabilities</p><h2 id="expertise-services-title">Explore {category.title}</h2></div><p>Discuss the application and relevant specifications with our team.</p></header><Services category={category} /></div></section>
-    {category.slug === "automated-machines" && <section className="expertise-capabilities section" aria-labelledby="automation-groups-title"><div className="wrap"><header className="expertise-section-heading"><div><p className="expertise-kicker">Industrial Automation</p><h2 id="automation-groups-title">Systems & Applications</h2></div><p>Explore each system group and its listed applications.</p></header><div className="expertise-card-grid">{industrialAutomationSubcategories.map((subcategory) => <a className="expertise-card" href={`/expertise/automated-machines/${subcategory.slug}`} key={subcategory.slug}><div className="expertise-card-image"><ExpertiseImagePlaceholder label={`${subcategory.title} imagery`} variant="card" /><span className="expertise-card-number">{String(industrialAutomationSubcategories.indexOf(subcategory) + 1).padStart(2, "0")}</span></div><div className="expertise-card-copy"><h3>{subcategory.title}</h3><p>{subcategory.description}</p><span className="expertise-card-link">View applications <ArrowRight aria-hidden="true" /></span></div></a>)}</div></div></section>}
-    {/* <section className="expertise-gallery section alt"><div className="wrap"><header className="expertise-section-heading"><div><p className="expertise-kicker">Project Gallery</p><h2>Project imagery</h2></div><p>Image placeholders are ready for approved company and machinery photography.</p></header><div className="expertise-gallery-grid"><ExpertiseImagePlaceholder label={`${category.title} project 01`} variant="gallery" /><ExpertiseImagePlaceholder label={`${category.title} project 02`} variant="gallery" /><ExpertiseImagePlaceholder label={`${category.title} project 03`} variant="gallery" /></div></div></section> */}
-    <section className="expertise-related section"><div className="wrap"><header className="expertise-section-heading"><div><p className="expertise-kicker">Related Expertise</p><h2>Explore connected capabilities</h2></div></header><div className="expertise-related-grid">{related.map((item) => <a href={`/expertise/${item.slug}`} className="expertise-related-link" key={item.slug}><span>{item.title}</span><ArrowRight aria-hidden="true" /></a>)}</div></div></section>
+    <section className="expertise-category-overview section" aria-label="Category overview"><div className="wrap expertise-category-overview-inner"><p className="expertise-kicker">Capability Overview</p><p>{category.overview}</p></div></section>
+<section className="expertise-service-content section">
+  <div className="wrap">
+    <Services category={category} />
+  </div>
+</section>    
+<section className="expertise-related section"><div className="wrap"><header className="expertise-section-heading"><div><p className="expertise-kicker">Related Expertise</p><h2>Explore connected capabilities</h2></div></header><div className="expertise-related-grid">{related.map((item) => <a href={`/expertise/${item.slug}`} className="expertise-related-link" key={item.slug}><span>{item.title}</span><ArrowRight aria-hidden="true" /></a>)}</div></div></section>
     <section className="expertise-final-cta"><div className="wrap expertise-final-cta-inner"><div><p className="expertise-kicker">Let's Talk</p><h2>Have a project requirement?</h2><p>Let's discuss how we can support your manufacturing or automation project.</p></div><a className="expertise-button" href="/contact">Request a Quote <ArrowRight aria-hidden="true" /></a></div></section>
   </div>;
 }

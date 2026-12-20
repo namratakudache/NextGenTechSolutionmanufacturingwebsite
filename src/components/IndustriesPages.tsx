@@ -82,7 +82,7 @@ function IndustryCard({
   industry: (typeof industries)[number];
 }) {
   return (
-    <article className="industry-card">
+    <article id={`industry-${industry.slug}`} className="industry-card" aria-labelledby={`industry-title-${industry.slug}`}>
       <div className="industry-card-image">
         <img
           className="industry-card-photo"
@@ -93,7 +93,7 @@ function IndustryCard({
       </div>
 
       <div className="industry-card-copy">
-        <h3>{industry.title}</h3>
+        <h3 id={`industry-title-${industry.slug}`}>{industry.title}</h3>
         <p>{industry.description}</p>
       </div>
     </article>
