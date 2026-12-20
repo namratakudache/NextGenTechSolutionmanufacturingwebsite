@@ -47,17 +47,20 @@ export const expertiseMenu: ExpertiseMenuItem[] = [
 
   {
     label: "Industrial Automation",
-    href: "/expertise/automated-machines",
+    href: "/expertise/industrial-automation",
     children: [
-  { label: "Press Machines", href: "/expertise/automated-machines#press-machines" },
-{ label: "Assembly & Fastening Systems", href: "/expertise/automated-machines#assembly-fastening" },
-{ label: "Customised Machining Units", href: "/expertise/automated-machines#customised-machining-units" },
-{ label: "Marking & Traceability Systems", href: "/expertise/automated-machines#marking-systems" },
-{ label: "Testing & Inspection Systems", href: "/expertise/automated-machines#testing-inspection" },
-{ label: "Robotics", href: "/expertise/automated-machines#robotics" },
-{ label: "Material Handling Systems", href: "/expertise/automated-machines#material-handling" },
-{ label: "End-of-Line (EOL) Systems", href: "/expertise/automated-machines#eol" },
-{ label: "Other Customised Systems", href: "/expertise/automated-machines#other-customised-systems" },
+  { label: "Press Machines", href: "/expertise/press-machines" },
+// { label: "Hydraulic Press Machines", href: "/expertise/press-machines/hydraulic-press-machines" },
+// { label: "Pneumatic Press Machines", href: "/expertise/press-machines/pneumatic-press-machines" },
+// { label: "Hydro-Pneumatic Press Machines", href: "/expertise/press-machines/hydro-pneumatic-press-machines" },
+{ label: "Assembly & Fastening Systems", href: "/expertise/industrial-automation/assembly-fastening" },
+{ label: "Customised Machining Units", href: "/expertise/industrial-automation/customised-machining-units" },
+{ label: "Marking & Traceability Systems", href: "/expertise/industrial-automation/marking-traceability" },
+{ label: "Testing & Inspection Systems", href: "/expertise/industrial-automation/testing-inspection" },
+{ label: "Robotics", href: "/expertise/industrial-automation/robotics" },
+{ label: "Material Handling Systems", href: "/expertise/industrial-automation/material-handling" },
+{ label: "End-of-Line (EOL) Systems", href: "/expertise/industrial-automation/eol-systems" },
+{ label: "Other Customised Solutions", href: "/expertise/industrial-automation/other-customised-solutions" },
     
     ],
   },
@@ -80,25 +83,18 @@ export const expertiseMenu: ExpertiseMenuItem[] = [
     {
       label: "Machining",
       href: "/expertise/fabrication#machining",
-    },
-     {
-      label: "CNC Turning",
-      href: "/expertise/fabrication#cnc-turning",
-    },
-     {
-      label: "CNC Milling & Drilling",
-      href: "/expertise/fabrication#cnc-milling-drilling",
-    },
-     {
-      label: "Conventional Machining",
-      href: "/expertise/fabrication#conventional-machining",
+      children: [
+        { label: "CNC Turning", href: "/expertise/fabrication#cnc-turning" },
+        { label: "CNC Milling & Drilling", href: "/expertise/fabrication#cnc-milling-drilling" },
+        { label: "Conventional Machining", href: "/expertise/fabrication#conventional-machining" },
+      ],
     },
     {
       label: "Fabrication",
-      href: "/expertise/fabrication",
+      href: "/expertise/fabrication#fabrication",
       children: [
-        { label: "SS", href: "/expertise/fabrication#ss-fabrication" },
-        { label: "MS", href: "/expertise/fabrication#mild-steel" },
+        { label: "Stainless Steel (SS)", href: "/expertise/fabrication#ss-fabrication" },
+        { label: "Mild Steel (MS)", href: "/expertise/fabrication#mild-steel" },
         { label: "Aluminium", href: "/expertise/fabrication#aluminium" },
       ],
     },
@@ -141,7 +137,7 @@ export const whatWeDo = {
 {
   title: "Industrial Automation",
   description: "Custom automation systems that enhance productivity, precision, and operational efficiency.",
-  href: "/expertise/automated-machines",
+  href: "/expertise/industrial-automation",
   image: "/images/services/industrial_automation.jpg"
 },
 {
