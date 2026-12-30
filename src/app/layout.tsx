@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, IBM_Plex_Sans } from "next/font/google";
-import "../app/globals.css";
+import "./globals.css";
 import { site } from "@/config/site";
 import Script from "next/script";
 import Header from "@/components/Header";
@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <noscript>
           <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-MVM87NNT"
+            src="https://www.googletagmanager.com/ns.html?id=GTM-PVX8NDHH"
             height="0"
             width="0"
             style={{ display: "none", visibility: "hidden" }}

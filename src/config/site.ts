@@ -6,8 +6,8 @@ export const site = {
   directorName: "Mr. Swapnil Bhimai",
   phone: "+91 9112100809", email: "info@nextgentechsol.in", location: "Shed no. 1 & 2, Dangat Estate, NDA Rd, Shivane, Pune-411023, Maharashtra, India ", // PLACEHOLDERS
   socials: [   { label: "WhatsApp", href: "https://wa.me/919112100809" },
-    { label: "Facebook", href: "https://www.facebook.com/your-company-page" },
-  { label: "Instagram", href: "https://www.instagram.com/namratakudache2709/" },
+    { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61597922473071" },
+  { label: "Instagram", href: "https://www.instagram.com/nextgen_techsolution/" },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/nextgen-tech-solution/" },
   ] as { label: string; href: string }[], // Add verified social links only.
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "9112100809", 

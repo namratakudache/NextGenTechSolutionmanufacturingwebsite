@@ -33,8 +33,8 @@ export default function CustomerLocations() {
     <section className="valued-customers section" aria-labelledby="valued-customers-title">
       <div className="wrap">
         <header className="customer-section-heading">
-          <h2 id="valued-customers-title">OUR VALUED <span>CUSTOMERS</span></h2>
-          <p>Trusted by leading companies across automotive, manufacturing, engineering and industrial sectors.</p>
+          <h2 id="valued-customers-title">Trusted by Industry Leaders</h2>
+          <p>Engineering and manufacturing partnerships across automotive and industrial sectors.</p>
         </header>
         <div className="customer-logo-grid" role="list" aria-label="Our valued customers">
           {approvedCustomerLogos.map((logo) => (
