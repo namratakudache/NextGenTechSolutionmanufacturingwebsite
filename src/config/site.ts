@@ -1,17 +1,22 @@
 // ============ EDITABLE CONTENT: replace every PLACEHOLDER value ============
+export const whatsappNumber = "919112100809";
+export const whatsappGreeting = "Hello, I would like to know more about your services.";
+export const whatsappUrl = (message = whatsappGreeting) =>
+  `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
 export const site = {
-  name: "Nextgen Tech Solution", // PLACEHOLDER
+  name: "Nextgen Tech Solution", 
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://nextgentechsol.in",
   description: "Precision machining and industrial automation solutions. Custom-engineered precision parts, CNC machining, and industrial automation designed to meet your manufacturing requirements",
   directorName: "Mr. Swapnil Bhimai",
   phone: "+91 9112100809", email: "info@nextgentechsol.in", location: "Shed no. 1 & 2, Dangat Estate, NDA Rd, Shivane, Pune-411023, Maharashtra, India ", // PLACEHOLDERS
-  socials: [   { label: "WhatsApp", href: "https://wa.me/919112100809" },
+  socials: [   { label: "WhatsApp", href: whatsappUrl() },
     { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61597922473071" },
   { label: "Instagram", href: "https://www.instagram.com/nextgen_techsolution/" },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/nextgen-tech-solution/" },
   ] as { label: string; href: string }[], // Add verified social links only.
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "9112100809", 
-  whatsappGreeting: "Hello, I would like to know more about your services.",
+  whatsappNumber,
+  whatsappGreeting,
   // Structured data is emitted only for fields that are filled in (not bracketed placeholders).
   address: "",
   certifications: [] as { name: string; imageSrc?: string }[], // add real certifications only
@@ -131,7 +136,7 @@ export const whatWeDo = {
 {
   title: "Design Services & Technical Consultancy",
   description: "Engineering design and technical expertise to turn ideas into production-ready solutions.",
-  href: "/expertise/engineered-solutions",
+  href: "/expertise/machining-services",
   image: "/images/services/design&customEngineering.jpg"
 },
 {
@@ -156,7 +161,7 @@ export const whatWeDo = {
   // {
   //   title: "Design Services & Technical Consultancy",
   //   description: "From concept development to detailed engineering, we provide design expertise and technical guidance to turn your ideas into practical, production-ready solutions.",
-  //   href: "/expertise/engineered-solutions",
+  //   href: "/expertise/machining-services",
   //   image: "/images/services/design&customEngineering.jpg"
   // },
   // {

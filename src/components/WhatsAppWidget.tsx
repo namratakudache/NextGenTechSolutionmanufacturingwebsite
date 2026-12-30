@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { site, isPlaceholder } from "@/config/site";
+import { site, isPlaceholder, whatsappUrl } from "@/config/site";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
-const wa = (text: string) => `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(text)}`;
+const wa = (text: string) => whatsappUrl(text);
 
 
 
@@ -49,7 +49,7 @@ useEffect(() => {
             <p style={{ margin: 0 }}>Hello. How can we help? (Menu only; replies come from our team on WhatsApp.)</p>
             {replies.map((r) => r.href ? <a key={r.label} href={r.href} onClick={() => setOpen(false)}>{r.label}</a>
               : ready ? <a key={r.label} href={wa(r.message!)} target="_blank" rel="noopener noreferrer">{r.label}</a>
-              : <p key={r.label} className="note">WhatsApp number not configured. Set NEXT_PUBLIC_WHATSAPP_NUMBER.</p>)}
+              : <p key={r.label} className="note">WhatsApp contact is not configured in the site settings.</p>)}
           </div>
         </div>
       )}
