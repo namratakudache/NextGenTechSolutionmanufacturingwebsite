@@ -3895,6 +3895,27 @@ a {
 }
 
 @media (max-width: 800px) {
+  .expertise-service {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 1.25rem;
+  }
+  .expertise-service-copy { order: 1; width: 100%; }
+  .expertise-service-media { order: 2; width: 100%; max-width: 100%; margin-top: 0; }
+  .expertise-service-copy h3 {
+    max-width: 100%;
+    margin-bottom: .85rem;
+    font-size: clamp(1.9rem, 7.5vw, 2.25rem);
+    line-height: 1.15;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  .expertise-service-copy > p:not(.expertise-kicker) {
+    max-width: 100%;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  .expertise-service-copy .expertise-text-link { margin-top: 1rem; }
   .expertise-service-media { aspect-ratio: auto; }
   .expertise-page .expertise-service-image { height: auto; object-fit: contain; }
   .expertise-service-media .expertise-placeholder { aspect-ratio: 16 / 10; }

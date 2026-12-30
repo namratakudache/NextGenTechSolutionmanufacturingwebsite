@@ -6,6 +6,7 @@ export const whatsappUrl = (message = whatsappGreeting) =>
 
 export const site = {
   name: "Nextgen Tech Solution", 
+
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://nextgentechsol.in",
   description: "Precision machining and industrial automation solutions. Custom-engineered precision parts, CNC machining, and industrial automation designed to meet your manufacturing requirements",
   directorName: "Mr. Swapnil Bhimai",
@@ -55,9 +56,6 @@ export const expertiseMenu: ExpertiseMenuItem[] = [
     href: "/expertise/industrial-automation",
     children: [
   { label: "Press Machines", href: "/expertise/press-machines" },
-// { label: "Hydraulic Press Machines", href: "/expertise/press-machines/hydraulic-press-machines" },
-// { label: "Pneumatic Press Machines", href: "/expertise/press-machines/pneumatic-press-machines" },
-// { label: "Hydro-Pneumatic Press Machines", href: "/expertise/press-machines/hydro-pneumatic-press-machines" },
 { label: "Assembly & Fastening Systems", href: "/expertise/industrial-automation/assembly-fastening" },
 { label: "Customised Machining Units", href: "/expertise/industrial-automation/customised-machining-units" },
 { label: "Marking & Traceability Systems", href: "/expertise/industrial-automation/marking-traceability" },

@@ -13,10 +13,6 @@ export default function Footer() {
   return (
     <footer className="ftr">
       <div className="wrap">
-        {/* <div className="footer-brand">
-          <strong>{site.name}</strong>
-          <p>{site.description}</p>
-        </div> */}
 
         <div className="footer-grid footer-grid-industries">
           <nav className="footer-column" aria-label="Footer quick links">
