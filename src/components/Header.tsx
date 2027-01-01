@@ -205,11 +205,6 @@ export default function Header() {
         <FontAwesomeIcon icon={faEnvelope} className="contact-icon" aria-hidden="true" />
         <a href={`mailto:${site.email}`}>{site.email}</a>
       </span>
-
-    {/* <span className="util-item">
-      <FontAwesomeIcon icon={faLocationDot} className="contact-icon" aria-hidden="true" />
-      {site.location}
-    </span> */}
     </div>
 
     {site.socials.length > 0 && (

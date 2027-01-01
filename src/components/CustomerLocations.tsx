@@ -37,9 +37,15 @@ export default function CustomerLocations() {
           <p>Engineering and manufacturing partnerships across automotive and industrial sectors.</p>
         </header>
         <div className="customer-logo-grid" role="list" aria-label="Our valued customers">
-          {approvedCustomerLogos.map((logo) => (
-            <CustomerLogoCard logo={logo} key={logo.src} />
-          ))}
+        {approvedCustomerLogos.map((customer) => (
+  <div className="customer-logo" key={customer.src}>
+    <img
+      src={customer.src}
+      alt={customer.name || "Customer logo"}
+      loading="lazy"
+    />
+  </div>
+))}
         </div>
         <p className="customer-section-closing">Building partnerships through engineering excellence and manufacturing capabilities.</p>
       </div>

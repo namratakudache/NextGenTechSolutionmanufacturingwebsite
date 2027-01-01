@@ -35,7 +35,7 @@ export function HomeIntroduction() {
       
             We design and develop industrial automated and semi-automated
             machines, alongside precision components manufactured using CNC,
-            VMC, conventional machining, and fabrication processes.
+             conventional machining, and fabrication processes.
           </p>
 
     
@@ -49,14 +49,21 @@ export function HomeIntroduction() {
             clients to achieve their manufacturing goals.
           </p>
         </div>
-        <div className="home-intro-visual" aria-hidden="true">
+        <div className="home-intro-visual">
+  <img
+    src="/images/automation/home_machining.jpg"
+    alt="Precision engineering and industrial machinery"
+    className="home-intro-image"
+  />
+</div>
+        {/* <div className="home-intro-visual" aria-hidden="true">
           <div className="home-intro-visual-grid">
             <span><Factory /><b>Machining</b></span>
             <span><Cog /><b>Automation</b></span>
           </div>
           <div className="home-intro-visual-line" />
           <small>Precision Engineering</small>
-        </div>
+        </div> */}
       </div>
     </section>
   );
@@ -68,20 +75,26 @@ export function Intro() {
         <div className="about-layout">
           <div className="about-copy">
             <p className="about-eyebrow">About Nextgen Tech Solution</p>
-            <h1 id="h-about">{intro.title}</h1>
+            <h2 id="h-about">{intro.title}</h2>
             <div className="about-story">
               {intro.body.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
             </div>
           </div>
-
-          <div className="about-media" aria-hidden="true">
+              <div className="about-media">
+  <img
+    src="/images/automation/aboutUs.jpg"
+    alt="Precision engineering and industrial manufacturing"
+    className="about-media-image"
+  />
+</div>
+          {/* <div className="about-media" aria-hidden="true">
             <div className="about-media-visual">
               <Factory />
               <span>Precision Engineering</span>
             </div>
-          </div>
+          </div> */}
         </div>
 
         <section className="about-values" aria-labelledby="about-values-title">

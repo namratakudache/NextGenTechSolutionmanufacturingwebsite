@@ -3,7 +3,7 @@ export type ExpertiseService = {
   title: string;
   description: string;
   image?: string;
-  applications?: string;
+  // applications?: string;
   technical?: string;
 };
 
@@ -20,7 +20,13 @@ export type ExpertiseSubcategory = {
   slug: string;
   title: string;
   description: string;
-  items: { slug: string; title: string; description: string; image: string }[];
+  image?: string;
+  items: {
+    slug: string;
+    title: string;
+    description: string;
+    image: string;
+  }[];
 };
 
 export type PressMachineSubcategory = {
@@ -51,7 +57,12 @@ export const expertiseCategories: ExpertiseCategory[] = [
     overview: "Share your drawing, specification, or component requirements with our team. Capability details can be added here as confirmed information becomes available.",
     services: [
       { id: "concept-development", title: "Concept Development & Industrial Design", description: "We develop practical engineering concepts and industrial designs with a strong focus on manufacturing feasibility, production efficiency, and functionality. Our approach considers material selection, manufacturing processes, component integration, and ease of assembly to deliver designs that are optimized for real-world production requirements.",image: "/images/fixtures/industry.jpg" },
-      { id: "spm-fixture-design", title: "SPM & Fixture Design", description: "We design and develop Special Purpose Machines (SPMs) and custom fixtures tailored to specific manufacturing requirements. Our solutions focus on improving production efficiency, machining accuracy, repeatability, and process reliability while minimizing manual intervention and optimizing overall manufacturing operations.", image: "/images/fixtures/spm.jpg"},
+      {
+  id: "spm-fixture-design",
+  title: "Special Purpose Machines (SPM)",
+  description: "We design and develop Special Purpose Machines (SPMs) tailored to specific manufacturing requirements, enhancing production efficiency, precision, automation, and process reliability while reducing manual intervention.",
+  image: "/images/automation/spm.png"
+},
       { id: "3d-cad-modelling", title: "3D CAD Modelling & 2D Drafting", description: "We provide detailed 3D CAD modelling and 2D engineering drafting to support product development, machine design, and manufacturing processes. Our designs focus on dimensional accuracy, component detailing, assembly visualization, and production-ready drawings to ensure seamless coordination between design and manufacturing.", image: "/images/fixtures/modelling.jpeg"},
       { id: "reverse-engineering", title: "Reverse Engineering", description: "We recreate and optimize existing components, assemblies, and mechanical parts through detailed dimensional analysis and 3D modelling. Our reverse engineering solutions help reproduce obsolete or unavailable components, improve existing designs, and develop accurate CAD models and engineering drawings to support manufacturing, replacement, and product improvement.", image: "/images/fixtures/reverse-eng.png"},
       { id: "legacy-data-migration", title: "Legacy Data Migration", description: "We upgrade existing industrial machinery with modern automation technologies to improve performance, reliability, and production efficiency. Our retrofitting solutions focus on integrating advanced control systems, sensors, drives, and electrical components to extend machine life, reduce downtime, and enhance manufacturing capabilities without requiring complete machine replacement.",image: "/images/fixtures/legacy.png"},
@@ -69,12 +80,12 @@ export const expertiseCategories: ExpertiseCategory[] = [
       { title: "Fabrication", note: "Metal fabrication capabilities across stainless steel, mild steel, and aluminium.", serviceIds: ["ss-fabrication", "mild-steel", "aluminium"] },
     ],
     services: [
-      { id: "cnc-turning", title: "CNC Turning", description: "CNC turning produces cylindrical components and turned features from specified drawings. Workholding, machining operations, and inspection requirements are considered to support dimensional consistency across the defined part scope.", image: "/images/services/precision_components_machining.jpg", applications: "Turned components, shafts, bushes, and other rotational parts defined by customer drawings." },
-      { id: "cnc-milling-drilling", title: "CNC Milling & Drilling", description: "CNC milling and drilling produce profiles, faces, holes, and other machined features from component drawings. Operations are planned around the part geometry, workholding, and required feature relationships.", image: "/images/services/precision_components_machining.jpg", applications: "Machined components requiring milled surfaces, profiles, drilled holes, or combinations of these features." },
-      { id: "conventional-machining", title: "Conventional Machining", description: "Conventional machining supports component manufacture and machining requirements using turning, milling, drilling, and related machine-tool operations selected for the job.", image: "/images/services/precision_components_machining.jpg", applications: "Custom component work, individual machining operations, and drawing-based requirements suited to conventional processes." },
-      { id: "ss-fabrication", title: "Stainless Steel (SS)", description: "Stainless steel fabrication includes cutting, forming, welding, and assembly of components and structures according to supplied drawings and application requirements.", image: "/images/services/fabrication.jpeg", applications: "Fabricated stainless steel components, frames, and assemblies defined by project drawings." },
-      { id: "mild-steel", title: "Mild Steel (MS)", description: "Mild steel fabrication covers cutting, forming, welding, and assembly for components and structures specified for industrial use.", image: "/images/services/fabrication.jpeg", applications: "Mild steel structures, frames, brackets, and fabricated assemblies based on customer requirements." },
-      { id: "aluminium", title: "Aluminium", description: "Aluminium fabrication includes cutting, forming, joining, and assembly of components and structures, with process choices based on the material and drawing requirements.", image: "/images/services/fabrication.jpeg", applications: "Aluminium components and assemblies designed around specified dimensions and functional requirements." },
+      { id: "cnc-turning", title: "CNC Turning", description: "CNC turning produces cylindrical components and turned features from specified drawings. Workholding, machining operations, and inspection requirements are considered to support dimensional consistency across the defined part scope.", image: "/images/automation/cnc_turning.jpeg" },
+      { id: "cnc-milling-drilling", title: "CNC Milling & Drilling", description: "CNC milling and drilling produce profiles, faces, holes, and other machined features from component drawings. Operations are planned around the part geometry, workholding, and required feature relationships.", image: "/images/automation/vmc_milling.jpeg" },
+      { id: "conventional-machining", title: "Conventional Machining", description: "Conventional machining supports component manufacture and machining requirements using turning, milling, drilling, and related machine-tool operations selected for the job.", image: "/images/automation/conventional_machining.jpeg" },
+      { id: "ss-fabrication", title: "Stainless Steel (SS)", description: "Stainless steel fabrication includes cutting, forming, welding, and assembly of components and structures according to supplied drawings and application requirements.", image: "/images/automation/ss_fabrication.jpeg" },
+      { id: "mild-steel", title: "Mild Steel (MS)", description: "Mild steel fabrication covers cutting, forming, welding, and assembly for components and structures specified for industrial use.", image: "/images/automation/ms_fabrication.jpeg" },
+      { id: "aluminium", title: "Aluminium", description: "Aluminium fabrication includes cutting, forming, joining, and assembly of components and structures, with process choices based on the material and drawing requirements.", image: "/images/automation/aluminium_fabrication.jpeg" },
     ],
   },
   {
@@ -83,12 +94,12 @@ export const expertiseCategories: ExpertiseCategory[] = [
     description: "Explore fixture categories for manufacturing and workholding requirements.",
     overview: "Fixture details can be added when approved project information is available.",
     services: [
-      { id: "vmc-fixtures", title: "VMC Fixtures", description: "VMC Fixtures – Precision-engineered fixtures designed to ensure accurate component positioning, secure clamping, and consistent machining operations on Vertical Machining Centres.", image: "/images/automation/vmc.jpg"},
-      { id: "cnc-fixtures", title: "CNC Fixtures", description: "CNC Fixtures – Custom-engineered fixtures designed for precise component positioning, secure clamping, and repeatable accuracy in CNC machining operations.",image: "/images/fixtures/fixture.jpg"},
-      { id: "welding-fixtures", title: "Welding Fixtures", description: "Welding Fixtures – Precision-engineered fixtures designed to hold and position components securely, ensuring accurate alignment, consistent weld quality, and repeatable production.", image: "/images/fixtures/fixture.jpg"},
-      { id: "pneumatic-hydraulic-fixtures", title: "Pneumatic & Hydraulic Fixtures", description: "Pneumatic & Hydraulic Fixtures – Custom-engineered fixtures using pneumatic and hydraulic clamping systems to ensure secure component holding, precise positioning, and efficient production operations.",image: "/images/fixtures/fixture.jpg" },
-      { id: "checking-fixtures", title: "Checking Fixtures", description: "Checking Fixtures – Precision-engineered fixtures designed to verify component dimensions, geometry, and tolerances, ensuring consistent quality and accuracy during inspection.",image: "/images/fixtures/fixture.jpg"},
-      { id: "workholding-fixtures", title: "Workholding Fixtures", description: "Workholding Fixtures – Custom-designed fixtures that securely hold and position components during machining and manufacturing operations, ensuring stability, accuracy, and repeatability.", image: "/images/fixtures/fixture.jpg" },
+      // { id: "vmc-fixtures", title: "VMC Fixtures", description: "Fixtures – Precision-engineered fixtures designed to ensure accurate component positioning, secure clamping, and consistent machining operations on Vertical Machining Centres.", image: "/images/automation/vmc.jpg"},
+      { id: "cnc-fixtures", title: "CNC Fixtures", description: "CNC Fixtures – Custom-engineered fixtures designed for precise component positioning, secure clamping, and repeatable accuracy in CNC machining operations.",image: "/images/automation/vmc.jpeg"},
+      { id: "welding-fixtures", title: "Welding Fixtures", description: "Welding Fixtures – Precision-engineered fixtures designed to hold and position components securely, ensuring accurate alignment, consistent weld quality, and repeatable production.", image: "/images/automation/weldingfixture.png"},
+      { id: "pneumatic-hydraulic-fixtures", title: "Pneumatic & Hydraulic Fixtures", description: "Pneumatic & Hydraulic Fixtures – Custom-engineered fixtures using pneumatic and hydraulic clamping systems to ensure secure component holding, precise positioning, and efficient production operations.",image: "/images/automation/pneumaticfixture.png" },
+      { id: "checking-fixtures", title: "Checking Fixtures", description: "Checking Fixtures – Precision-engineered fixtures designed to verify component dimensions, geometry, and tolerances, ensuring consistent quality and accuracy during inspection.",image: "/images/automation/checkingfixture.jpg"},
+      { id: "workholding-fixtures", title: "Workholding Fixtures", description: "Workholding Fixtures – Custom-designed fixtures that securely hold and position components during machining and manufacturing operations, ensuring stability, accuracy, and repeatability.", image: "/images/automation/holdingfixture.png" },
     ],
   },
   {
@@ -148,7 +159,7 @@ export const capabilityCards: CapabilityCard[] = [
     number: "04",
     title: "Fixtures",
     description:
-      "Precision-engineered VMC, CNC, welding, pneumatic, hydraulic, checking, and workholding fixtures designed to ensure accuracy, repeatability, and reliability in manufacturing processes.",
+      "Precision-engineered  CNC, welding, pneumatic, hydraulic, checking, and workholding fixtures designed to ensure accuracy, repeatability, and reliability in manufacturing processes.",
     image: "/images/fixtures/fixure.png",
   },
   {
@@ -196,12 +207,13 @@ export const industrialAutomationSubcategories: ExpertiseSubcategory[] = [
   slug: "press-machines",
   title: "Press Machines",
   description: "We design and develop customised press machines for industrial pressing, fitting, joining, and assembly operations. Our solutions include hydraulic, pneumatic, and hydro-pneumatic press systems engineered to meet specific force, stroke, accuracy, and production requirements.",
+    image: "/images/automation/press_machine.jpeg",
   items: [
     {
       slug: "hydraulic-press-machines",
       title: "Hydraulic Press Machines",
       description: "Hydraulic press machines are designed for applications requiring controlled pressing force, consistent operation, and reliable performance. These machines can be customised for component fitting, pressing, forming, and assembly operations.",
-      image: "/images/automation/hydraulic-press.jpg"
+      image: "/images/automation/press_machine.jpeg"
     },
     {
       slug: "pneumatic-press-machines",
@@ -221,6 +233,7 @@ export const industrialAutomationSubcategories: ExpertiseSubcategory[] = [
     slug: "assembly-fastening",
     title: "Assembly & Fastening Systems",
     description: "We develop customised assembly and fastening automation around the sequence, access, and process needs of a manufacturing operation. Solutions can support controlled joining steps and integration with the surrounding workstation or production flow.",
+      image: "/images/automation/fastening.jpeg",
     items: [
       { slug: "screwing-operation-application", title: "Screwing Operation Application", description: "Automated or assisted screwdriving arrangements can be configured to present, locate, and fasten components in a defined assembly sequence.", image: "/images/automation/screwing-operation.jpg" },
       { slug: "riveting-operation-application", title: "Riveting Operation Application", description: "Riveting workstations support repeatable joining of components, with tooling and part location arranged around the application and access requirements.", image: "/images/automation/riveting-operation.jpg" },
@@ -230,6 +243,7 @@ export const industrialAutomationSubcategories: ExpertiseSubcategory[] = [
     slug: "customised-machining-units",
     title: "Customised Machining Units",
     description: "Customised machining units are developed around component geometry, operation sequence, workholding, and the manufacturing process to be performed. The equipment concept can bring dedicated machining steps into a purpose-built unit.",
+    image: "/images/automation/customised_machiningunit.png",
     items: [
       { slug: "drilling-system", title: "Drilling System", description: "Dedicated drilling arrangements position and support a component while producing specified hole features as part of a manufacturing process.", image: "/images/automation/drilling-system.jpg" },
       { slug: "tapping-system", title: "Tapping System", description: "Tapping systems provide a purpose-built approach to forming internal threads, with component location and operation sequencing defined for the application.", image: "/images/automation/tapping-system.jpg" },
@@ -240,6 +254,7 @@ export const industrialAutomationSubcategories: ExpertiseSubcategory[] = [
     slug: "marking-traceability",
     title: "Marking & Traceability Systems",
     description: "Industrial marking and identification solutions apply readable product information to parts, labels, or packaging. The marking approach is selected around the information, surface, and process requirements of the application.",
+    image: "/images/automation/markingsys.jpg",
     items: [
       { slug: "dot-marking", title: "Dot Marking", description: "Dot marking creates a permanent series of indented characters or codes on a component for identification and traceability.", image: "/images/automation/dot-marking.jpg" },
       { slug: "laser-marking", title: "Laser Marking", description: "Laser marking applies product information directly to a suitable surface, supporting clear identification within manufacturing and handling processes.", image: "/images/automation/laser-marking.jpg" },
@@ -251,6 +266,7 @@ export const industrialAutomationSubcategories: ExpertiseSubcategory[] = [
     slug: "testing-inspection",
     title: "Testing & Inspection Systems",
     description: "Testing and inspection systems help assess product characteristics against defined checks. System concepts can combine appropriate measurement, test equipment, fixtures, and result handling for the process.",
+    image: "/images/automation/testingmachine.jpg",
     items: [
       { slug: "utm", title: "UTM", description: "Universal testing machine applications evaluate material or component response under tensile, compression, or other configured test modes.", image: "/images/automation/utm.jpg" },
       { slug: "hardness-testing-machine", title: "Hardness Testing Machine", description: "Hardness testing equipment supports repeatable assessment of material surface resistance using a method suited to the component and inspection requirement.", image: "/images/automation/hardness-testing.jpg" },
@@ -262,6 +278,7 @@ export const industrialAutomationSubcategories: ExpertiseSubcategory[] = [
     slug: "robotics",
     title: "Robotics",
     description: "Robotic automation can be configured for manufacturing tasks such as positioning, assembly, and material handling. Robot form and end tooling are considered in relation to the work area and required motion.",
+    image: "/images/automation/robots.jpg",
     items: [
       { slug: "cartesian-robots", title: "Cartesian Robots", description: "Cartesian robots move along linear axes and can support tasks such as transfer, positioning, and pick-and-place within a defined work envelope.", image: "/images/automation/robots.jpg" },
       { slug: "cylindrical-robots", title: "Cylindrical Robots", description: "Cylindrical robots use rotary and linear motion to reach positions around a central axis for handling and process tasks.", image: "/images/automation/cylindrical-robot.jpg" },
@@ -272,6 +289,7 @@ export const industrialAutomationSubcategories: ExpertiseSubcategory[] = [
     slug: "material-handling",
     title: "Material Handling Systems",
     description: "Material handling solutions support the movement, feeding, positioning, collection, and sorting of components across manufacturing operations. Equipment can be arranged around part presentation and process flow.",
+    image: "/images/automation/materialHandling.jpeg",
     items: [
       { slug: "conveyors", title: "Conveyors", description: "Conveyors transfer components or materials between process locations and can be configured to suit the required production flow.", image: "/images/automation/conveyer.jpg" },
       { slug: "pick-place-system", title: "Pick & Place Systems", description: "Pick-and-place systems transfer components between defined locations, supporting loading, unloading, and inter-operation handling.", image: "/images/automation/pick-place-system.jpg" },
@@ -283,6 +301,7 @@ export const industrialAutomationSubcategories: ExpertiseSubcategory[] = [
     slug: "eol-systems",
     title: "End-of-Line (EOL) Systems",
     description: "End-of-line systems support final manufacturing operations, inspection, testing, and product handling before items move to the next stage. Equipment is arranged to suit the required checks and disposition flow.",
+    image: "/images/automation/eol.jpg",
     items: [
       { slug: "product-sorting-rejection-system", title: "Product Sorting & Rejection Systems", description: "Sorting and rejection systems separate products according to inspection outcomes or other defined process criteria.", image: "/images/automation/product-sorting-rejection.jpg" },
       { slug: "electrical-testing-system", title: "Electrical Testing Systems", description: "Electrical testing systems connect products to suitable test equipment to check specified electrical characteristics during final processing.", image: "/images/automation/electrical-testing.jpg" },
@@ -294,6 +313,7 @@ export const industrialAutomationSubcategories: ExpertiseSubcategory[] = [
     slug: "other-customised-solutions",
     title: "Other Customised Solutions",
     description: "We develop specialised engineering and automation solutions around specific industrial process requirements. The equipment concept is shaped by the operation, component, and interfaces involved.",
+        image: "/images/automation/customised_machiningunit.png",
     items: [
       { slug: "annealing-chamber", title: "Annealing Chamber", description: "Annealing chambers provide an enclosed arrangement for heat treatment processes where controlled heating and cooling are required by the application.", image: "/images/automation/annealing-chamber.jpg" },
       { slug: "heating-chamber-cooling-chamber", title: "Heating Chamber & Cooling Chamber", description: "Heating and cooling chambers support process steps that require components to be exposed to a defined thermal stage and subsequent cooling stage.", image: "/images/automation/heating-cooling-chambers.jpg" },

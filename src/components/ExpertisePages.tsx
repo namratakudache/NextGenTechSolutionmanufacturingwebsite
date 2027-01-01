@@ -93,11 +93,11 @@ function ServiceSection({ service, index }: { service: ExpertiseService; index: 
 
         <h3>{service.title}</h3>
         <p>{service.description}</p>
-
+{/* 
         {(service.applications || service.technical) && <div className="expertise-detail-grid">
           {service.applications && <div><h4>Applications</h4><p>{service.applications}</p></div>}
           {service.technical && <div><h4>Technical Information</h4><p>{service.technical}</p></div>}
-        </div>}
+        </div>} */}
 
         <a className="expertise-text-link" href="/contact">
           Enquire about {service.title} <ArrowRight aria-hidden="true" />
@@ -134,7 +134,9 @@ export function IndustrialAutomationOverviewPage() {
   return <div className="expertise-page expertise-detail-page">
     <section className="expertise-detail-hero" aria-labelledby="automation-overview-title"><div className="expertise-detail-visual" aria-hidden="true"><div className="expertise-blueprint-lines" /></div><div className="expertise-detail-overlay" /><div className="wrap expertise-detail-content"><Breadcrumbs current="Industrial Automation" /><p className="expertise-eyebrow">Our Capabilities</p><h1 id="automation-overview-title">Industrial Automation</h1><p>We develop automation equipment and systems around manufacturing processes, components, and operating requirements. Explore our capabilities across assembly, machining, identification, inspection, robotics, and product handling.</p><a className="expertise-button" href="/contact">Discuss an Automation Requirement <ArrowRight aria-hidden="true" /></a></div></section>
     <section className="expertise-category-overview section"><div className="wrap expertise-category-overview-inner"><p className="expertise-kicker">Capability Overview</p><p>Our industrial automation offering covers dedicated systems and stations designed to support defined manufacturing operations. Each solution is considered in relation to the process steps, part handling, and interfaces involved.</p></div></section>
-    <section className="expertise-capabilities section" aria-labelledby="automation-categories-title"><div className="wrap"><header className="expertise-section-heading"><div><p className="expertise-kicker">Industrial Automation</p><h2 id="automation-categories-title">Explore our capabilities</h2></div><p>Select a capability area to view its systems and applications.</p></header><div className="expertise-card-grid">{industrialAutomationSubcategories.map((category) => <a className="expertise-card" href={`/expertise/industrial-automation/${category.slug}`} key={category.slug}><div className="expertise-card-image"><ExpertiseServiceImage src={category.items[0]?.image} alt={category.title} /></div><div className="expertise-card-copy"><h3>{category.title}</h3><p>{category.description}</p><span className="expertise-card-link">Explore capability <ArrowRight aria-hidden="true" /></span></div></a>)}</div></div></section>
+    <section className="expertise-capabilities section" aria-labelledby="automation-categories-title"><div className="wrap"><header className="expertise-section-heading"><div><p className="expertise-kicker">Industrial Automation</p><h2 id="automation-categories-title">Explore our capabilities</h2></div><p>Select a capability area to view its systems and applications.</p></header>
+    <div className="expertise-card-grid">{industrialAutomationSubcategories.map((category) => <a className="expertise-card" href={`/expertise/industrial-automation/${category.slug}`} key={category.slug}><div className="expertise-card-image">
+     <ExpertiseServiceImage src={category.image || category.items[0]?.image} alt={category.title} /></div><div className="expertise-card-copy"><h3>{category.title}</h3><p>{category.description}</p><span className="expertise-card-link">Explore capability <ArrowRight aria-hidden="true" /></span></div></a>)}</div></div></section>
     <section className="expertise-final-cta"><div className="wrap expertise-final-cta-inner"><div><p className="expertise-kicker">Start a Conversation</p><h2>Discuss your automation requirement</h2><p>Share the process or equipment need with our team to begin a conversation about a suitable approach.</p></div><a className="expertise-button" href="/contact">Request a Quote <ArrowRight aria-hidden="true" /></a></div></section>
   </div>;
 }
